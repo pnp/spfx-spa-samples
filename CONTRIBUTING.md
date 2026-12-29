@@ -92,9 +92,12 @@ npm run validate:readme-trackers
 npm test
 npm run check
 npm run build
+npx playwright install chromium
 npm run test:e2e
 ```
 
+Install the gallery's test browser once before running the browser suite. On Linux, use
+`npx playwright install --with-deps chromium` when system dependencies are needed.
 The read-only PR workflow repeats the gallery checks and browser/accessibility tests.
 The deployment workflow publishes the static site to GitHub Pages after changes reach `main`
 and verifies the live deployment's commit and catalog fingerprint.

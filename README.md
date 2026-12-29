@@ -70,10 +70,13 @@ npm run validate:readme-trackers
 npm test
 npm run check
 npm run build
+npx playwright install chromium
 npm run test:e2e
 ```
 
 Use a supported Node.js version (22.19 or newer; see `site/package.json`).
+The browser installation is a one-time gallery-test prerequisite. On Linux, use
+`npx playwright install --with-deps chromium` if browser system dependencies are missing.
 The GitHub Pages base path is `/spfx-spa-samples/`.
 `main` changes trigger [.github/workflows/deploy-gallery.yml](.github/workflows/deploy-gallery.yml);
 pull requests run [.github/workflows/validate-gallery.yml](.github/workflows/validate-gallery.yml)
