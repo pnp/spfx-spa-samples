@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "depotportal-client-side-solution",
+    "id": "fe7575a2-d185-4165-b3c7-25edb5bd5ea2",
+    "version": "1.0.3.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.25.0-beta.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Depot Dispatch field services portal"
+      },
+      "longDescription": {
+        "default": "A standalone depot portal with current-site SharePoint lists, consent-based setup, return control and illustrative employee services."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "Depot Dispatch",
+        "description": "Depot field services and employee portal",
+        "id": "9580c9e5-249c-4fd6-beb6-54767beb19f8",
+        "version": "1.0.3.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/portal-debot.sppkg"
+  }
+}

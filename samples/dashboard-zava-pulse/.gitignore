@@ -1,0 +1,45 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependency directories
+node_modules
+
+# Build generated files
+dist
+lib
+lib-dts
+lib-commonjs
+lib-esm
+jest-output
+release
+solution
+temp
+*.sppkg
+# Keep only the ready-built production package for testing.
+!/sharepoint/solution/
+/sharepoint/solution/*
+!/sharepoint/solution/dashboard-zava-pulse.sppkg
+.heft
+.spfx-scaffold.jsonl
+
+# Coverage directory used by tools like istanbul
+coverage
+
+# OSX
+.DS_Store
+
+# Visual Studio files
+.ntvs_analysis.dat
+.vs
+bin
+obj
+
+# Local tenant configuration and operational evidence
+/config/serve.json
+/docs/internal/
+/ux-review/evidence/
+/ux-review/live.ts
+/ux-review/live-ui.tsx
+/scripts/build-live-tests.mjs

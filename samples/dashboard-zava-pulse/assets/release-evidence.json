@@ -1,0 +1,21 @@
+{
+  "recordedAt": "2026-12-29",
+  "packageVersion": "1.0.5.0",
+  "spfxVersion": "1.25.0-beta.0",
+  "packageFile": "sharepoint/solution/dashboard-zava-pulse.sppkg",
+  "packageBytes": 170846,
+  "packageSha256": "46974C0836033EA2DC2D69F7ADBDFE2F0FB2DB3A4F36766B48D5E56D88CC1D22",
+  "javascriptFiles": 1,
+  "javascriptBytes": 177847,
+  "mediaFiles": 5,
+  "duplicateMedia": 0,
+  "reviewCodeExcluded": true,
+  "fontLicenseIncluded": true,
+  "applicationTestsPassed": 28,
+  "browserCasesPassed": 35,
+  "browserEvidenceScope": "Actual React application with explicitly labeled simulated SharePoint REST; not tenant permission or installed-package proof.",
+  "authenticatedDebugScope": "Historical private-build debug smoke on an authorized Ready SharePoint web, with seven panels and reference KPIs. The public beta rebuild has not been tenant validated.",
+  "currentInstalledPackageValidated": false,
+  "currentFreshProvisioningValidated": false,
+  "publicationStatus": "Prepared for pnp/spfx-spa-samples; artwork redistribution and installed-tenant acceptance remain open."
+}

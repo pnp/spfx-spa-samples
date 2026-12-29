@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "dashboard-single-page-application": {
+      "components": [
+        {
+          "entrypoint": "./lib/DashboardSinglePageApplication.js",
+          "manifest": "./src/dashboard-single-page-application.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "DashboardSinglePageApplicationStrings": "lib/loc/{locale}.js"
+  }
+}

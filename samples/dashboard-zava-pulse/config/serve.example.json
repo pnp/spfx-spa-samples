@@ -1,0 +1,6 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/spfx-serve.schema.json",
+  "port": 4322,
+  "https": true,
+  "initialPage": "https://{tenantDomain}/sites/your-site/_layouts/15/PortableComponent.aspx?componentType=SinglePageApplication&componentId=f3c13acf-fd55-4dd5-ab90-7258e92248db&enableFeatures=SPFxStandaloneSinglePageApplications"
+}

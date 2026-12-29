@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "f3c13acf-fd55-4dd5-ab90-7258e92248db",
+  "alias": "DashboardSinglePageApplication",
+  "componentType": "SinglePageApplication",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "title": {
+    "default": "Closing Bell"
+  },
+  "description": {
+    "default": "Investment committee experience backed by this site's SharePoint lists."
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "name": "pnp-sp-dev-spfx-spa-dashboard-zava-pulse",
+    "source": "pnp",
+    "title": "Closing Bell",
+    "shortDescription": "Explore portfolio performance, trace concentration and model a sector cap in an interactive Microsoft 365 investment dashboard.",
+    "url": "https://github.com/pnp/spfx-spa-samples/tree/main/samples/dashboard-zava-pulse",
+    "downloadUrl": "https://pnp.github.io/download-partial/?url=https://github.com/pnp/spfx-spa-samples/tree/main/samples/dashboard-zava-pulse",
+    "longDescription": [
+      "Understand a strong quarter before celebrating it: review performance and attribution, trace issuer-region capital into portfolio sleeves, and compare a sector cap without changing holdings or historical returns.",
+      "A reusable React application sits behind a thin SPFx standalone SPA adapter. Focused D3 geometry, exact evidence tables, coordinated light/dark views and independent detail loading keep the investment-review experience coherent.",
+      "Explicit first-use consent creates seven typed SharePoint lists, 54 custom fields and 53 illustrative business rows plus one setup row. Verified in-memory snapshots, selective background reads and restore-first recovery keep SharePoint authoritative without disruptive full-dashboard reloads.",
+      "This preview sample requires tenant support for the exact SPFx SinglePageApplication release line. It is not a market feed, trading system, Copilot component or financial certification."
+    ],
+    "creationDateTime": "2026-12-29",
+    "updateDateTime": "2026-12-29",
+    "products": [
+      "SharePoint"
+    ],
+    "metadata": [
+      {
+        "key": "SAMPLE-TYPE",
+        "value": "SPFx-SinglePageApplication"
+      },
+      {
+        "key": "CLIENT-SIDE-DEV",
+        "value": "React"
+      },
+      {
+        "key": "SPFX-VERSION",
+        "value": "1.25.0-beta.0"
+      },
+      {
+        "key": "PUBLISHING-STATUS",
+        "value": "Source prepared for pnp/spfx-spa-samples; artwork redistribution and installed-tenant acceptance remain manual gates."
+      }
+    ],
+    "thumbnails": [
+      {
+        "name": "preview.png",
+        "type": "image",
+        "order": 100,
+        "url": "https://github.com/pnp/spfx-spa-samples/raw/main/samples/dashboard-zava-pulse/assets/preview.png",
+        "alt": "Closing Bell dark Overview with portfolio KPIs, performance, geography, capital flows and risk, captured from the labeled local fixture review"
+      },
+      {
+        "name": "overview-light.png",
+        "type": "image",
+        "order": 101,
+        "url": "https://github.com/pnp/spfx-spa-samples/raw/main/samples/dashboard-zava-pulse/assets/overview-light.png",
+        "alt": "The same Closing Bell Overview in light mode, using illustrative local fixture records"
+      },
+      {
+        "name": "decision-lab.png",
+        "type": "image",
+        "order": 102,
+        "url": "https://github.com/pnp/spfx-spa-samples/raw/main/samples/dashboard-zava-pulse/assets/decision-lab.png",
+        "alt": "Decision lab with valuation inspection, relative attribution and selected-sleeve risk, captured from the local fixture review"
+      },
+      {
+        "name": "setup.png",
+        "type": "image",
+        "order": 103,
+        "url": "https://github.com/pnp/spfx-spa-samples/raw/main/samples/dashboard-zava-pulse/assets/setup.png",
+        "alt": "Branded first-use consent explaining SharePoint lists, the site and initial investment records before any write, shown in the fixture review"
+      }
+    ],
+    "authors": [
+      {
+        "gitHubAccount": "VesaJuvonen",
+        "pictureUrl": "https://github.com/VesaJuvonen.png",
+        "name": "Vesa Juvonen"
+      }
+    ],
+    "references": [
+      {
+        "name": "Five-minute investment committee demo",
+        "description": "A timed business story: understand the lead, inspect concentration and compare a modeled cap without trading.",
+        "url": "https://github.com/pnp/spfx-spa-samples/blob/main/samples/dashboard-zava-pulse/Closing-Bell-5-Minute-Business-Demo.md"
+      },
+      {
+        "name": "Architecture and data lifecycle",
+        "description": "The thin SPFx host, reusable React, typed lists, D3 and verified in-memory data contract.",
+        "url": "https://github.com/pnp/spfx-spa-samples/blob/main/samples/dashboard-zava-pulse/docs/architecture.md"
+      },
+      {
+        "name": "SharePoint Framework overview",
+        "description": "The supported framework foundation used by this preview sample.",
+        "url": "https://learn.microsoft.com/sharepoint/dev/spfx/sharepoint-framework-overview"
+      },
+      {
+        "name": "D3 documentation",
+        "description": "Focused visualization modules used to derive chart geometry from records.",
+        "url": "https://d3js.org/"
+      }
+    ]
+  }
+]

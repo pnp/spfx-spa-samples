@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Microsoft 365 SPA or SPFx platform issue
+    url: https://github.com/SharePoint/sp-dev-docs/issues
+    about: Report platform issues, preview availability questions, or SPFx problems not specific to a sample in the sp-dev-docs repository.

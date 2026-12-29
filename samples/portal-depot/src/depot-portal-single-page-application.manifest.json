@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "f5fdf368-7d1d-40a2-a7ba-ed79a959f3ba",
+  "alias": "DepotPortalSinglePageApplication",
+  "componentType": "SinglePageApplication",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "title": {
+    "default": "Depot Dispatch"
+  },
+  "description": {
+    "default": "Field services, return control and employee services for your depot."
+  }
+}

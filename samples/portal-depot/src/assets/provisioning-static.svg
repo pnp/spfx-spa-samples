@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="150" viewBox="0 0 240 150" role="img" aria-label="Depot setup work ticket">
+  <path fill="#eae7d9" d="M0 0h240v150H0z"/><path fill="#ff864a" d="M0 0h6v150H0z"/>
+  <rect x="62" y="16" width="117" height="121" rx="3" fill="#293328"/>
+  <path fill="#ff864a" d="M70 27h101v99H70z"/><path fill="#808b78" d="M103 13h35v10h-35z"/>
+  <g stroke="#293328" fill="none"><path d="M82 44h10v9H82zm0 20h10v9H82zm0 20h10v9H82zm0 20h10v9H82z"/><path stroke-width="3" d="M101 48h57m-57 20h45m-45 20h45m-45 20h45"/></g>
+</svg>

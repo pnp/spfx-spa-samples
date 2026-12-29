@@ -1,0 +1,192 @@
+---
+import { ArrowRight, CalendarDays, Cloud, KeyRound, Search, ShieldCheck, X } from '@lucide/astro';
+import ComponentCard from '../components/ComponentCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { catalog, sitePath } from '../lib/catalog';
+
+const components = [...catalog.components].sort((left, right) =>
+  right.updatedAt.localeCompare(left.updatedAt) || left.title.localeCompare(right.title),
+);
+const featured = components[0];
+const second = components[1];
+const benefits = [
+  { icon: Cloud, title: 'Hosting? Handled.', copy: 'Deploy your packaged UI into the customer’s Microsoft 365 tenant. No separate frontend server, hosting plan, or infrastructure to operate.' },
+  { icon: KeyRound, title: 'One identity. Right at home.', copy: 'Reuse Microsoft 365 sign-in and the user’s existing permissions. Build the experience, not another login screen.' },
+  { icon: ShieldCheck, title: 'Your tenant. Your controls.', copy: 'Work with existing content, permissions, and configured governance. Administrators stay in control of deployment and access.' },
+];
+---
+
+<BaseLayout>
+  <section class="spa-hero container">
+    <div class="spa-hero__copy">
+      <p class="eyebrow hero-label"><span></span> Open source. Community powered.</p>
+      <h1>Your next big idea.<br /><span>At home in Microsoft&nbsp;365.</span></h1>
+      <p class="spa-hero__lead">Real business apps. Familiar Microsoft 365 foundations.
+        Discover beautiful portals, dashboards, and everyday solutions, powered by SPFx.</p>
+      <div class="action-row">
+        <a class="button button--primary" href="#samples">Explore the SPAs <ArrowRight size={18} aria-hidden="true" /></a>
+        <a class="button button--secondary" href={sitePath('/getting-started/')}>Get started</a>
+      </div>
+      <div class="hero-proof"><span><Cloud size={16} aria-hidden="true" /> Tenant hosted</span><span><KeyRound size={16} aria-hidden="true" /> Built-in SSO</span><span><ShieldCheck size={16} aria-hidden="true" /> Existing permissions</span></div>
+    </div>
+    <div class="app-stage">
+      <div class="app-stage__orb" aria-hidden="true"></div>
+      <div class="stage-label"><img src={sitePath('/images/spa-mark.svg')} alt="" width="24" height="24" /> One platform. Endless possibilities.</div>
+      {featured && <a class="stage-window" href={sitePath(`/samples/${featured.slug}/`)} aria-label={`Explore ${featured.title}`}>
+        <div class="stage-window__bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>{featured.title}</span><span class="stage-version">Microsoft 365 SPA</span></div>
+        <img src={sitePath(featured.preview.src960)} alt={featured.preview.alt} width={featured.preview.width} height={featured.preview.height} fetchpriority="high" />
+      </a>}
+      {second && <a class="stage-peek" href={sitePath(`/samples/${second.slug}/`)} aria-label={`Explore ${second.title}`}>
+        <img src={sitePath(second.preview.src640)} alt="" width="240" height="160" />
+        <span><strong>{second.title}</strong><small>Real scenarios. Ready to explore.</small></span>
+      </a>}
+      <span class="stage-powered">Microsoft 365 SPAs <strong>powered by SPFx</strong></span>
+    </div>
+  </section>
+
+  <section class="platform-band" aria-label="Microsoft 365 foundations">
+    <div class="container platform-band__inner">
+      <p>Build once. <strong>Think Microsoft 365.</strong></p>
+      <div><span>SharePoint</span><span>Microsoft Copilot</span><span>Teams</span><span>Outlook</span><span>Microsoft 365</span></div>
+    </div>
+    <p class="container platform-note">Run your SPA in SharePoint and reuse its UI and business logic through host-specific Microsoft 365 integrations. An SPA URL alone does not enable every host.</p>
+  </section>
+
+  <section class="content-section container foundations" aria-labelledby="foundations-heading">
+    <div class="section-heading"><div><p class="eyebrow">More app. Less overhead.</p><h2 id="foundations-heading">The foundations are already there.</h2></div><a class="text-link" href="https://learn.microsoft.com/sharepoint/dev/spfx/single-page-applications/overview">Meet SPFx SPAs <ArrowRight size={17} aria-hidden="true" /></a></div>
+    <div class="benefit-grid">{benefits.map(({ icon: Icon, title, copy }) => <article><span class="benefit-icon"><Icon size={25} aria-hidden="true" /></span><h3>{title}</h3><p>{copy}</p></article>)}</div>
+    <p class="licensing-note">Packaged UI hosting is included with a Microsoft 365 license that includes SharePoint Online. No additional frontend hosting fees. Optional APIs, backends, and host licenses can have separate costs; policies and permissions still apply.</p>
+    <aside class="preview-notice" aria-label="Preview availability"><strong>A preview of what’s next.</strong><span>SPFx 1.25 preview requires tenant features rolling out in early 2027. Packages will not run until your tenant has the feature enabled.</span><a href="https://learn.microsoft.com/sharepoint/dev/spfx/single-page-applications/overview">Check availability <ArrowRight size={15} aria-hidden="true" /></a></aside>
+  </section>
+
+  <aside class="community-ribbon" aria-label="Community calls">
+    <div class="community-ribbon__inner container">
+      <CalendarDays size={24} aria-hidden="true" />
+      <p>Learn together on the Microsoft 365 & Power Platform community calls.</p>
+      <a href="https://aka.ms/community/home">View community calls <ArrowRight size={16} aria-hidden="true" /></a>
+    </div>
+  </aside>
+
+  <div
+    class="catalog-backdrop"
+    style={`--catalog-side-right: url('${sitePath('/images/side-bg-right.webp')}'); --catalog-side-left: url('${sitePath('/images/side-bg-left.webp')}');`}
+  >
+    <section class="catalog-shell container" id="samples" aria-labelledby="catalog-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Sample catalog</p>
+          <h2 id="catalog-heading">Find your next starting point.</h2>
+        </div>
+        <div class="catalog-stat" aria-label={`${components.length} community SPAs`}><strong>{components.length}</strong><span>community SPAs<br />and counting</span></div>
+      </div>
+
+      <form class="catalog-toolbar" id="catalog-filters">
+        <div class="search-control">
+          <Search size={19} aria-hidden="true" />
+          <label class="sr-only" for="component-search">Search SPAs</label>
+          <input id="component-search" name="q" type="search" placeholder="Find an idea, scenario, or solution..." autocomplete="off" />
+          <button id="clear-search" type="button" title="Clear search" aria-label="Clear search" hidden>
+            <X size={17} aria-hidden="true" />
+          </button>
+        </div>
+        <label class="sr-only" for="contributor-filter">Contributor</label>
+        <select id="contributor-filter" name="author">
+          <option value="">All contributors</option>
+          {catalog.contributors.map((author) => <option value={author.gitHubAccount}>{author.name}</option>)}
+        </select>
+        <label class="sr-only" for="sort-components">Sort SPAs</label>
+        <select id="sort-components" name="sort">
+          <option value="updated">Recently updated</option>
+          <option value="name">Name</option>
+        </select>
+      </form>
+
+      <p class="result-count" id="result-count" aria-live="polite">Showing {components.length} {components.length === 1 ? 'SPA' : 'SPAs'}</p>
+      <div class="component-grid" id="component-grid">
+        {components.map((component, index) => <ComponentCard component={component} index={index} />)}
+      </div>
+      <div class="empty-state" id="empty-state" hidden>
+        <Search size={28} aria-hidden="true" />
+        <h3>No SPAs found</h3>
+        <p>Try a broader search or choose another contributor.</p>
+        <button class="button button--secondary" id="empty-clear" type="button">Clear filters</button>
+      </div>
+    </section>
+  </div>
+  <section class="people-section container" aria-labelledby="community-heading">
+    <div class="people-section__image"><img src={sitePath('/images/community-people.webp')} alt="A group of people smiling together" width="1100" height="800" loading="lazy" /></div>
+    <div class="people-section__copy"><p class="eyebrow">Built by people. Shared with everyone.</p><h2 id="community-heading">Your idea could be someone’s breakthrough.</h2><p>Share a solution. Improve a sample. Help the next person get there faster. There’s a place for your contribution in this community.</p><div class="action-row"><a class="button button--primary" href={sitePath('/contributing/')}>Contribute a SPA <ArrowRight size={17} aria-hidden="true" /></a><a class="text-link" href={sitePath('/contributors/')}>Meet the contributors</a></div></div>
+  </section>
+</BaseLayout>
+
+<script>
+  function requiredElement<T extends Element>(selector: string): T {
+    const element = document.querySelector<T>(selector);
+    if (!element) throw new Error(`Catalog control could not be initialized: ${selector}`);
+    return element;
+  }
+
+  const form = requiredElement<HTMLFormElement>('#catalog-filters');
+  const grid = requiredElement<HTMLElement>('#component-grid');
+  const search = requiredElement<HTMLInputElement>('#component-search');
+  const contributor = requiredElement<HTMLSelectElement>('#contributor-filter');
+  const sort = requiredElement<HTMLSelectElement>('#sort-components');
+  const count = requiredElement<HTMLElement>('#result-count');
+  const empty = requiredElement<HTMLElement>('#empty-state');
+  const clearSearch = requiredElement<HTMLButtonElement>('#clear-search');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-component-card]')];
+
+  const query = new URLSearchParams(window.location.search);
+  search.value = query.get('q') ?? '';
+  const requestedAuthor = query.get('author');
+  if (requestedAuthor && [...contributor.options].some((option) => option.value === requestedAuthor)) {
+    contributor.value = requestedAuthor;
+  }
+  if (query.get('sort') === 'name') sort.value = 'name';
+
+  function applyFilters() {
+    const searchValue = search.value.trim().toLocaleLowerCase('en-US');
+    const authorValue = contributor.value.toLocaleLowerCase('en-US');
+    const matches = cards.filter((card) => {
+      const authors = card.dataset.authors?.split('|') ?? [];
+      return (!searchValue || card.dataset.search?.includes(searchValue)) &&
+        (!authorValue || authors.includes(authorValue));
+    });
+
+    matches.sort((left, right) => sort.value === 'name'
+      ? (left.dataset.title ?? '').localeCompare(right.dataset.title ?? '')
+      : (right.dataset.updated ?? '').localeCompare(left.dataset.updated ?? '') ||
+        (left.dataset.title ?? '').localeCompare(right.dataset.title ?? ''));
+    cards.forEach((card) => { card.hidden = true; });
+    matches.forEach((card) => {
+      card.hidden = false;
+      grid.append(card);
+    });
+
+    const noun = matches.length === 1 ? 'SPA' : 'SPAs';
+    count.textContent = matches.length === cards.length
+      ? `Showing ${matches.length} ${noun}`
+      : `Showing ${matches.length} matching ${noun}`;
+    empty.hidden = matches.length > 0;
+    clearSearch.hidden = !searchValue;
+
+    const nextQuery = new URLSearchParams();
+    if (searchValue) nextQuery.set('q', search.value.trim());
+    if (authorValue) nextQuery.set('author', contributor.value);
+    if (sort.value === 'name') nextQuery.set('sort', 'name');
+    window.history.replaceState({}, '', `${window.location.pathname}${nextQuery.size ? `?${nextQuery}` : ''}`);
+  }
+
+  form.addEventListener('input', applyFilters);
+  form.addEventListener('change', applyFilters);
+  clearSearch.addEventListener('click', () => {
+    search.value = '';
+    search.focus();
+    applyFilters();
+  });
+  document.querySelector('#empty-clear')?.addEventListener('click', () => {
+    form.reset();
+    applyFilters();
+  });
+  applyFilters();
+</script>

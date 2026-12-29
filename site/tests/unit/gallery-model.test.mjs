@@ -1,0 +1,151 @@
+import path from 'node:path';
+import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { afterEach, describe, expect, it } from 'vitest';
+import {
+  normalizeRepositoryUrl,
+  renderReadme,
+  resolveThumbnailPath,
+  selectPrimaryImage,
+  validateVisitorStatsTracker,
+  readApplication,
+} from '../../scripts/gallery-model.mjs';
+
+describe('gallery metadata', () => {
+  it('selects the first ordered image without requiring preview.png', () => {
+    const selected = selectPrimaryImage([
+      { type: 'video', order: 1, url: 'https://example.com/demo' },
+      { type: 'image', order: 200, name: 'second.png' },
+      { type: 'image', order: 100, name: 'introduction.png' },
+    ]);
+
+    expect(selected.name).toBe('introduction.png');
+  });
+
+  it('resolves encoded image URLs to the owning sample assets', () => {
+    const resolved = resolveThumbnailPath('D:\\repo', 'time-off-absence', {
+      url: 'https://github.com/pnp/spfx-spa-apps/raw/main/samples/time-off-absence/assets/my%20time%20off.png',
+    });
+
+    expect(resolved).toBe(path.resolve('D:\\repo', 'samples', 'time-off-absence', 'assets', 'my time off.png'));
+  });
+
+  it('normalizes stale repository links for generated output', () => {
+    expect(normalizeRepositoryUrl('https://github.com/pnp/spfx-spa-apps/issues'))
+      .toBe('https://github.com/pnp/spfx-spa-samples/issues');
+  });
+
+  it('sanitizes README HTML and secures external links', () => {
+    const html = renderReadme('demo', '# Demo\n\n[Docs](https://example.com)\n\n<script>alert(1)</script>');
+
+    expect(html).not.toContain('<script>');
+    expect(html).toContain('rel="noopener noreferrer"');
+  });
+
+  it('preserves working copy/paste anchors and disambiguates repeated headings', () => {
+    const html = renderReadme('demo', '[Test](#test-url-copypaste)\n\n### Test URL (copy/paste)\n\n### Test URL (copy/paste)');
+    expect(html).toContain('href="#test-url-copypaste"');
+    expect(html).toContain('id="test-url-copypaste"');
+    expect(html).toContain('id="test-url-copypaste-1"');
+  });
+
+  it('allows README links within samples', () => {
+    const html = renderReadme(
+      'copilot-readiness-action-centre',
+      '[Rules](../my-day/agentic-creation-rules.md)',
+    );
+
+    expect(html).toContain(
+      'href="https://github.com/pnp/spfx-spa-samples/blob/main/samples/my-day/agentic-creation-rules.md"',
+    );
+  });
+
+  const temporaryDirectories = [];
+  afterEach(async () => {
+    for (const directory of temporaryDirectories.splice(0)) await rm(directory, { recursive: true, force: true });
+  });
+
+  async function applicationFixture(packagePath = 'solution/demo.sppkg') {
+    const root = await mkdtemp(path.join(tmpdir(), 'spa-gallery-'));
+    temporaryDirectories.push(root);
+    const sample = path.join(root, 'samples', 'demo');
+    for (const folder of ['config', 'src', path.join('sharepoint', 'solution')]) await mkdir(path.join(sample, folder), { recursive: true });
+    await writeFile(path.join(sample, 'config', 'package-solution.json'), JSON.stringify({
+      paths: { zippedPackage: packagePath }, solution: { version: '1.0.0.0' },
+    }));
+    await writeFile(path.join(sample, 'config', 'config.json'), JSON.stringify({
+      bundles: { demo: { components: [{ manifest: './src/demo.manifest.json' }] } },
+    }));
+    await writeFile(path.join(sample, 'src', 'demo.manifest.json'), JSON.stringify({
+      id: 'f3c13acf-fd55-4dd5-ab90-7258e92248db', componentType: 'SinglePageApplication',
+    }));
+    await writeFile(path.join(sample, 'sharepoint', 'solution', 'demo.sppkg'), 'PK-test-package');
+    return { root, sample };
+  }
+
+  describe('ready-built SPA distribution', () => {
+    it('uses the configured package and manifest identity for downloads and launch URLs', async () => {
+      const { root } = await applicationFixture();
+      const app = await readApplication(root, 'demo');
+      expect(app.package).toMatchObject({ fileName: 'demo.sppkg', version: '1.0.0.0', bytes: 15 });
+      expect(app.package.sha256).toMatch(/^[a-f0-9]{64}$/);
+      expect(app.launchPath).toContain(`componentId=${app.componentId}`);
+      expect(app.launchPath).toContain('enableFeatures=SPFxStandaloneSinglePageApplications');
+    });
+
+    it('rejects packages outside the production distribution folder', async () => {
+      const { root } = await applicationFixture('../private.sppkg');
+      await expect(readApplication(root, 'demo')).rejects.toThrow('expected one production package');
+    });
+
+    it('fails explicitly when the documented ready-built binary is absent', async () => {
+      const { root, sample } = await applicationFixture();
+      await rm(path.join(sample, 'sharepoint', 'solution', 'demo.sppkg'));
+      await expect(readApplication(root, 'demo')).rejects.toThrow('production package is missing');
+    });
+  });
+
+  it('allows README links and images elsewhere in the repository', () => {
+    const html = renderReadme(
+      'demo',
+      '[Readiness](../../RC0-updates.md#validation)\n\n![Overview](../../assets/copilot-components-github.png)',
+    );
+
+    expect(html).toContain(
+      'href="https://github.com/pnp/spfx-spa-samples/blob/main/RC0-updates.md#validation"',
+    );
+    expect(html).toContain(
+      'src="https://raw.githubusercontent.com/pnp/spfx-spa-samples/main/assets/copilot-components-github.png"',
+    );
+  });
+
+  it.each(['../../../outside.md', '../../../', '..\\..\\..\\outside.md'])(
+    'rejects README links and images that escape the repository: %s',
+    (target) => {
+      expect(() => renderReadme('demo', `[Outside](${target})`))
+        .toThrow(`Unsafe README link in demo: ${target}`);
+      expect(() => renderReadme('demo', `![Outside](${target})`))
+        .toThrow(`Unsafe README link in demo: ${target}`);
+    },
+  );
+
+  it('encodes relative README paths and normalizes Windows separators', () => {
+    const html = renderReadme('demo', '[Docs](..\\other\\setup.md#deploy)');
+
+    expect(html).toContain(
+      'href="https://github.com/pnp/spfx-spa-samples/blob/main/samples/other/setup.md#deploy"',
+    );
+  });
+
+  it('requires one sample-specific visitor tracker as the final README entry', () => {
+    const tracker = '<img src="https://m365-visitor-stats.azurewebsites.net/spfx-spa-samples/samples/demo" />';
+
+    expect(() => validateVisitorStatsTracker('demo', `# Demo\n\n${tracker}\n`)).not.toThrow();
+    expect(() => validateVisitorStatsTracker('demo', `${tracker}\n\nMore content\n`))
+      .toThrow('README must end with');
+    expect(() => validateVisitorStatsTracker('demo', tracker.replace('/demo', '/other')))
+      .toThrow('README must end with');
+    expect(() => validateVisitorStatsTracker('demo', `${tracker}\n${tracker}`))
+      .toThrow('README must contain exactly one visitor-stats tracker');
+  });
+});

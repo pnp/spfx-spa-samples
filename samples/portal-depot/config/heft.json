@@ -1,0 +1,27 @@
+{
+  "extends": "@microsoft/spfx-web-build-rig/profiles/default/config/heft.json",
+  "phasesByName": {
+    "build": {
+      "tasksByName": {
+        "copy-assets": {
+          "taskPlugin": {
+            "pluginPackage": "@rushstack/heft",
+            "pluginName": "copy-files-plugin",
+            "options": {
+              "copyOperations": [
+                {
+                  "sourcePath": "src/assets",
+                  "destinationFolders": ["lib/assets", "lib-commonjs/assets"],
+                  "includeGlobs": ["**/*"]
+                }
+              ]
+            }
+          }
+        },
+        "webpack": {
+          "taskDependencies": ["webpack-patch", "typescript", "sass", "copy-javascript", "copy-assets"]
+        }
+      }
+    }
+  }
+}

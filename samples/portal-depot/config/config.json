@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "depot-portal-single-page-application": {
+      "components": [
+        {
+          "entrypoint": "./lib/DepotPortalSinglePageApplication.js",
+          "manifest": "./src/depot-portal-single-page-application.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "DepotPortalSinglePageApplicationStrings": "lib/loc/{locale}.js"
+  }
+}

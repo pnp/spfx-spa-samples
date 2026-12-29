@@ -1,0 +1,33 @@
+---
+import { ArrowRight, GitPullRequest } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sitePath } from '../lib/catalog';
+---
+
+<BaseLayout title="Contributing" description="Contribute a Microsoft 365 SPA sample to the community gallery.">
+  <header class="page-heading container">
+    <p class="eyebrow">Contributing</p>
+    <h1>Your ideas belong here.</h1>
+    <p>Add a complete, documented sample so others can understand the scenario, inspect the code, and run it in their own tenant.</p>
+    <a class="button button--primary" href="https://github.com/pnp/spfx-spa-samples/blob/main/CONTRIBUTING.md"><GitPullRequest size={17} aria-hidden="true" /> Read the contribution guide</a>
+  </header>
+
+  <section class="steps-band">
+    <ol class="container getting-started-steps">
+      <li><strong>1</strong><div><h2>Fork and branch</h2><p>Work from the latest main branch and keep the pull request focused.</p></div></li>
+      <li><strong>2</strong><div><h2>Add the SPA</h2><p>Include source, a tested production package, a complete README, metadata, and an accessible screenshot. Use the submission templates.</p></div></li>
+      <li><strong>3</strong><div><h2>Validate and submit</h2><p>Run the gallery validation, then open a pull request with the scenario and test details.</p></div></li>
+    </ol>
+  </section>
+  <section class="content-section content-section--tint"><div class="container recognition-band"><img src={sitePath('/generated/brand/contributor-badge.png')} alt="Microsoft 365 and Power Platform Community contributor badge" width="220" height="220" /><div><p class="eyebrow">Every contribution makes a difference</p><h2>Build it. Share it. Help someone.</h2><p>From a new scenario to a better setup guide, small improvements make the whole community stronger. Contributor recognition is part of the Microsoft 365 &amp; Power Platform Community.</p><a class="text-link" href="https://aka.ms/community/recognition">Community recognition <ArrowRight size={17} aria-hidden="true" /></a></div></div></section>
+
+  <section class="content-section container contribution-requirements">
+    <div><p class="eyebrow">Required structure</p><h2>One self-contained sample folder</h2><pre><code>samples/
+└── your-sample-name/
+    ├── assets/
+    │   └── sample.json
+    ├── src/
+    └── README.md</code></pre><p>End the README with <code>https://m365-visitor-stats.azurewebsites.net/spfx-spa-samples/samples/your-sample-name</code>. Pull request validation requires the URL slug to match the sample folder.</p></div>
+    <div><p class="eyebrow">Gallery metadata</p><h2>Reference the image you want featured</h2><p>The gallery uses the first image in <code>thumbnails</code> by ascending <code>order</code>. The file can have any name; its URL, alt text, and local file must be valid.</p><nav class="stacked-links"><a href="https://github.com/pnp/spfx-spa-samples/blob/main/templates/README-template.md">README template <ArrowRight size={16} aria-hidden="true" /></a><a href="https://github.com/pnp/spfx-spa-samples/blob/main/templates/sample-template.json">Metadata template <ArrowRight size={16} aria-hidden="true" /></a></nav></div>
+  </section>
+</BaseLayout>
