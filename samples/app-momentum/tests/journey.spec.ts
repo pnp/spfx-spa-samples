@@ -1,4 +1,4 @@
-import { test,expect,type Locator } from '@playwright/test';
+import { test,expect,type Locator,type Page } from '@playwright/test';
 
 async function actionColors(button:Locator):Promise<{fill:string;ink:string}> {
   return button.evaluate(el=>{
@@ -375,5 +375,160 @@ for(const resume of [false,true]){
       await expect(card).toBeVisible();
     }
     expect(errors).toEqual([]);
+  });
+}
+
+async function setupLayoutBoard(page:Page):Promise<void> {
+  const button=(name:string):Locator=>page.getByRole('button',{name,exact:true});
+  await button('Set up project').click();
+  await page.getByLabel('Start date').fill('2027-01-01');
+  await page.getByLabel('End date').fill('2027-03-31');
+  await page.getByLabel('Mission statement').fill('Remember the board layout.');
+  for(let step=0;step<4;step++)await button('Continue').click();
+  for(const [i,day] of ['2027-01-15','2027-03-01'].entries()){
+    await page.getByLabel(`Milestone ${i+1}`).fill(`Checkpoint ${i+1}`);
+    await page.getByLabel('Target date').nth(i).fill(day);
+  }
+  await button('Continue').click();
+  await page.getByRole('switch',{name:'Enable announcements'}).click();
+  await button('Start provisioning').click();
+  await expect(button('Add work')).toBeVisible();
+}
+
+for(const storage of [true,false]){
+  test(`board layout survives navigation ${storage?'and session reloads':'when session storage is unavailable'}`,async({page})=>{
+    if(!storage)await page.addInitScript(()=>{
+      Object.defineProperty(window,'sessionStorage',{get(){throw new DOMException('Storage is disabled.','SecurityError');}});
+    });
+    await page.goto('/');
+    await setupLayoutBoard(page);
+    const button=(name:string):Locator=>page.getByRole('button',{name,exact:true});
+    const checkViews=async (toggle:string):Promise<void>=>{
+      const nav=page.getByRole('navigation',{name:'Project'});
+      for(const name of ['Roadmap','Brief','Progress','Announcements']){
+        await nav.getByRole('button',{name,exact:true}).click();
+        await nav.getByRole('button',{name:'Board',exact:true}).click();
+        await expect(button(toggle)).toBeVisible();
+      }
+    };
+    await expect(button('Collapse')).toBeVisible();
+    await page.setViewportSize({width:390,height:844});
+    await expect(button('Expand')).toBeVisible();
+    await page.setViewportSize({width:1440,height:1000});
+    await expect(button('Collapse')).toBeVisible();
+    const writes=await page.locator('#counter').innerText();
+    await button('Collapse').click();
+    await checkViews('Expand');
+    await button('Expand').click();
+    await page.setViewportSize({width:390,height:844});
+    await checkViews('Collapse');
+    await expect(page.locator('#counter')).toHaveText(writes.trim());
+    if(storage){
+      await page.reload();
+      await setupLayoutBoard(page);
+      await expect(button('Collapse')).toBeVisible();
+      await button('Collapse').click();
+      await page.setViewportSize({width:1440,height:1000});
+      await page.reload();
+      await setupLayoutBoard(page);
+      await expect(button('Expand')).toBeVisible();
+    } else {
+      await expect(page.getByText('Board layout applies until reload. Session storage is unavailable.',{exact:true})).toBeVisible();
+    }
+  });
+}
+
+for(const width of [1440,390]){
+  test(`board status stays in place during updates at ${width}px`,async({page})=>{
+    await page.setViewportSize({width,height:1000});
+    await page.goto('/');
+    await setupLayoutBoard(page);
+    const button=(name:string):Locator=>page.getByRole('button',{name,exact:true});
+    if(width>680)await button('Collapse').click();
+    const status=page.locator('.boardStatus');
+    const lanes=page.getByLabel('Work stages');
+    await expect(status).toContainText('Board ready. No work items yet.');
+    const top=await lanes.evaluate(el=>el.getBoundingClientRect().top+window.scrollY);
+    const height=await status.evaluate(el=>el.getBoundingClientRect().height);
+    const unchanged=async ():Promise<void>=>{
+      expect(Math.abs(await lanes.evaluate(el=>el.getBoundingClientRect().top+window.scrollY)-top)).toBeLessThanOrEqual(1);
+      expect(await status.evaluate(el=>el.getBoundingClientRect().height)).toBe(height);
+    };
+    const pause=():Promise<void>=>page.evaluate(()=>window.reviewRequests('pause'));
+    const resume=():Promise<void>=>page.evaluate(()=>window.reviewRequests('resume'));
+    const saving=async ():Promise<void>=>{
+      await expect(status).toHaveAttribute('data-state','busy');
+      await expect(status).toContainText('Saving your changes.');
+      await expect(lanes).toHaveCSS('cursor','progress');
+      await expect(page.getByRole('button',{name:'Add work',exact:true,includeHidden:true})).toBeDisabled();
+      await unchanged();
+    };
+    const saved=async (stage:string):Promise<void>=>{
+      await expect(status).toHaveAttribute('data-state','success');
+      await expect(status).toContainText(`in ${stage}.`);
+      await expect(lanes).toHaveAttribute('aria-busy','false');
+      await unchanged();
+    };
+    await button('Add work').click();
+    await page.getByRole('textbox',{name:'Title',exact:true}).fill('Keep the board still');
+    await page.getByRole('combobox',{name:'Owner'}).click();
+    await page.getByRole('option',{name:'Alex Quinn'}).click();
+    await page.getByLabel('Due date').fill('2027-01-20');
+    await pause();
+    await button('Save work').click();
+    await expect(button('Saving…')).toBeDisabled();
+    await expect(button('Saving…')).toHaveCSS('cursor','progress');
+    await saving();
+    await resume();
+    await saved('Backlog');
+    const card=page.locator('.card').filter({hasText:'Keep the board still'});
+    await card.click();
+    await page.getByLabel('Details').fill('Edit without shifting the board.');
+    await pause();
+    await button('Save work').click();
+    await saving();
+    await resume();
+    await saved('Backlog');
+    if(width>680){
+      await pause();
+      await card.dragTo(page.getByRole('heading',{name:'In progress',exact:true}));
+    }else{
+      await card.click();
+      await page.getByLabel('Status',{exact:true}).selectOption({label:'In progress'});
+      await pause();
+      await button('Save work').click();
+    }
+    await saving();
+    await resume();
+    await saved('In progress');
+    await page.getByRole('textbox',{name:'Find work'}).fill('No matching title');
+    await expect(status).toContainText('No matching work items.');
+    await unchanged();
+    await button('Clear filters').click();
+    await unchanged();
+    if(width<=680)await page.getByRole('combobox',{name:'Work stage'}).selectOption({label:'In progress (1)'});
+    await card.click();
+    await page.getByLabel('Details').fill('This edit will fail.');
+    await page.evaluate(()=>window.reviewRequests('fail-next'));
+    await button('Save work').click();
+    await expect(status).toHaveAttribute('data-state','error');
+    await expect(status).toContainText('Changes were not saved.');
+    await unchanged();
+    page.once('dialog',dialog=>dialog.accept());
+    await button('Cancel').click();
+    await page.evaluate(()=>window.reviewRequests('fail-next'));
+    await button('Refresh').click();
+    await expect(status).toHaveAttribute('data-state','error');
+    await expect(status).toContainText('Refresh failed:');
+    await unchanged();
+    await pause();
+    await button('Retry refresh').click();
+    await expect(status).toContainText('Refreshing board items.');
+    await expect(lanes).toHaveCSS('cursor','progress');
+    await unchanged();
+    await resume();
+    await expect(status).toHaveAttribute('data-state','ready');
+    await expect(status).toContainText('All board items are loaded.');
+    await unchanged();
   });
 }

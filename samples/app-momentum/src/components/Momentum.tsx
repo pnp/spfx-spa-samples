@@ -41,11 +41,13 @@ function Project({host:origin}:{host:Host}): React.ReactElement {
   const win=doc.defaultView;
   const renderer=React.useMemo(()=>createDOMRenderer(doc),[doc]);
   const modeKey=`momentum:${host.webId}:${host.user.login}:mode`;
+  const compactKey=`momentum:${host.webId}:${host.user.login}:board-compact`;
   const system=React.useMemo(()=>win?.matchMedia('(prefers-color-scheme: dark)'),[win]);
   const [osDark,setOS]=React.useState(!!system?.matches);
   const [mode,setMode]=React.useState(()=>{
     try{return win?.sessionStorage.getItem(modeKey) || 'system';}catch{return 'system';}
   });
+  const [compactChoice,setCompact]=React.useState<boolean>();
   const [preview,setPreview]=React.useState<{brand:Brand; mode:string}>();
   const settingsTrigger=useRestoreFocusTarget();
   const appearance=preview?.mode ?? mode;
@@ -56,6 +58,17 @@ function Project({host:origin}:{host:Host}): React.ReactElement {
     return ()=>system?.removeEventListener('change',changed);
   },[system]);
   const [preferenceWarning,setWarning]=React.useState('');
+  React.useEffect(()=>{
+    try {
+      const value=win?.sessionStorage.getItem(compactKey);
+      setCompact(value==='true'?true:value==='false'?false:undefined);
+    } catch {setWarning('Board layout applies until reload. Session storage is unavailable.');}
+  },[win,compactKey]);
+  const chooseCompact=(value:boolean):void=>{
+    setCompact(value);
+    try {win?.sessionStorage.setItem(compactKey,String(value));}
+    catch {setWarning('Board layout applies until reload. Session storage is unavailable.');}
+  };
   const choose=(value:string):void=>{
     setMode(value);
     try {
@@ -193,7 +206,7 @@ function Project({host:origin}:{host:Host}): React.ReactElement {
           {name}{name==='Announcements' && !!postCount && <span className="postCount" aria-label={`${postCount} published`}>{postCount}</span>}
         </button>)}</nav>}
         <div className="end row">
-          {board && <Button appearance="subtle" icon={<ArrowSyncRegular/>} aria-label="Refresh" onClick={force} disabled={forcing}
+          {board && <Button appearance="subtle" icon={<ArrowSyncRegular/>} aria-label="Refresh" onClick={force} disabled={forcing || syncing}
             className={syncing?'syncing':undefined} aria-busy={syncing}
             title={`Refresh now · Last checked ${board.readAt.toLocaleTimeString()}`}/>}
           <Button appearance="subtle" icon={dark?<WeatherSunnyRegular/>:<WeatherMoonRegular/>} aria-label={dark?'Use light mode':'Use dark mode'}
@@ -216,13 +229,14 @@ function Project({host:origin}:{host:Host}): React.ReactElement {
           !inspection || !service || (loading && !board)?<Spinner label="Checking Momentum lists and your site permissions…"/>:
           board && displayBoard?<>
             {board.announcementsMissing && <ListRecovery service={service} host={host} missing={['News']} check={recheck}/>}
-            {syncError && <div className="row" role="alert">
+            {syncError && page!=='Board' && <div className="row" role="alert">
               Showing data from {board.readAt.toLocaleTimeString()}. Refresh failed: {syncError}
               <Button onClick={force}>Retry</Button>
             </div>}
             {countError && <small role="status">Announcement count unavailable. Use Refresh to retry.</small>}
             {page==='Board' || page==='Progress' ?
-              <Workboard board={displayBoard} sp={service} progress={page==='Progress'} refresh={refresh} inspecting={setDetail}/> :
+              <Workboard board={displayBoard} sp={service} progress={page==='Progress'} refresh={refresh} inspecting={setDetail}
+                compactChoice={compactChoice} compactChange={chooseCompact} syncing={syncing} syncError={syncError} retryRefresh={force}/> :
               <ProjectView key={page} board={displayBoard} sp={service} page={page} navigate={route} refresh={refresh} inspecting={setDetail}/>}
             <ProjectSettings open={settings} board={board} sp={service} mode={mode} brand={theme} appearance={appearance} refresh={refresh}
               preview={(b,m)=>setPreview({brand:b,mode:m})} close={()=>setPreview(undefined)}

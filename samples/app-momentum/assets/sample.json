@@ -9,7 +9,8 @@
     "longDescription": [
       "One SharePoint site holds one project. A guided setup collects the brief, team, workflow and milestones before creating the project's lists with explicit owner consent.",
       "Capture an idea with a title, assign it to a teammate and move it by drag, keyboard or touch. Explore completion, stages, deadlines and ownership in four interactive charts, then inspect the matching tasks.",
-      "Try the fictional FlowPilot launch locally without a tenant. In SharePoint, Momentum reads and writes real site lists. Announcements and sample content are optional."
+      "Try the fictional FlowPilot launch locally without a tenant. In SharePoint, Momentum reads and writes real site lists. Announcements and sample content are optional.",
+      "Keep the board expanded or compact for your browser session. A reserved status strip reports saving, refreshes and errors without moving the board columns."
     ],
     "creationDateTime": "2026-12-29",
     "updateDateTime": "2026-12-30",
@@ -36,7 +37,7 @@
         "type": "image",
         "order": 100,
         "url": "https://github.com/pnp/spfx-spa-samples/raw/main/samples/app-momentum/assets/preview.png",
-        "alt": "FlowPilot launch board with four stages, ten tasks, two blockers and four dated milestones"
+        "alt": "FlowPilot launch board with four stages, ten tasks, four dated milestones and a reserved update-status strip"
       },
       {
         "name": "progress.png",

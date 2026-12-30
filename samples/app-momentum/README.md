@@ -49,6 +49,28 @@ Open **[http://127.0.0.1:5287](http://127.0.0.1:5287)**. No Microsoft 365 sign-i
 
 For a repeatable setup with exact dates and the full walkthrough, use the [presenter’s rehearsal guide](docs/designer-rehearsal.md). Try [limited access](http://127.0.0.1:5287/?role=member) or [an interrupted setup](http://127.0.0.1:5287/?interrupt=1) in separate tabs.
 
+### Debug in SharePoint
+
+For authenticated local debugging, first make the package available on an authorized test site.
+Start the HTTPS development server on port **4340**:
+
+```powershell
+$env:SPFX_SERVE_TENANT_DOMAIN = 'contoso.sharepoint.com'
+npm start -- --nobrowser
+```
+
+Replace the example tenant and site below with your destination web, open the URL and choose
+**Load debug scripts** only for your trusted local build:
+
+```text
+https://contoso.sharepoint.com/sites/your-site/_layouts/15/PortableComponent.aspx?componentType=SinglePageApplication&componentId=7e7c0f93-0b9f-41d1-a827-4a526b5fa0f6&enableFeatures=SPFxStandaloneSinglePageApplications&debugManifestsFile=https%3A%2F%2Flocalhost%3A4340%2Ftemp%2Fbuild%2Fmanifests.js&debug=true&noredir=true
+```
+
+The included **Momentum: SharePoint local debug** VS Code task runs the same command.
+Keep the server running while testing. This mode uses real site lists and the signed-in user's
+permissions, unlike the local review. Stop the watch task before a clean production build.
+Use the non-debug URL below to verify the packaged release.
+
 ## Test after App Catalog deployment
 
 ### Test URL (copy/paste)
@@ -89,13 +111,14 @@ not grant access or enable a feature unavailable in your tenant.
 
 <img src="assets/phone.png" width="270" alt="Compact FlowPilot board showing a stage picker, Add work and three in-progress tasks">
 
-At 680 px of available app width or less the Board starts compact. Use the stage picker and arrows, or **Expand** to see the campaign. Tap a card, change **Status** and save. The Board follows the card. Editors scroll independently of their action buttons. Tablets keep horizontally scrollable columns; wider screens accommodate five stages without squeezing the cards.
+At 680 px of available app width or less the Board starts compact unless you have already chosen **Expand** or **Collapse**. That choice is personal to the current browser session and survives switching views and reloading. Use the stage picker and arrows, or **Expand** to see the campaign. Tap a card, change **Status** and save. The Board follows the card. Editors scroll independently of their action buttons. Tablets keep horizontally scrollable columns; wider screens accommodate five stages without squeezing the cards.
 
 ### Settings, data and recovery
 
 - **Project settings** previews Relay, Forge, Form or Pulse on the current page. Cancel or Escape discards the preview. Saving the brand changes it for the project. Light, dark and device appearance are personal to the session.
 - **Sample content** is off by default. A site owner can also generate it later, preview assignments and shuffle them. In SharePoint, each confirmed batch adds **10 real tasks** and optionally **5 announcements** to shared lists. Use **Retry batch** to finish an interrupted request rather than starting a second batch.
 - **Refresh** checks the site immediately. Otherwise the app reuses in-memory data and checks for changes every minute while visible and idle. Returning to a tab can trigger a check after a 15-second cooldown. This is not push synchronization. A transient error leaves a warning on the last successful view.
+- **Board status** always occupies the same space just above the columns. It shows when items are loaded, changes are saving, the board is refreshing or an update needs attention. Saving and refreshing show a spinner and progress cursor and temporarily disable conflicting work actions. Success, errors and empty-filter messages use the same strip without moving the board. A failed refresh offers **Retry refresh** and keeps the last successful data visible.
 - **Deleted a list?** Check access and the Recycle Bin first. Restore the original, then select **Check again**. Re-provisioning eligible empty storage does not restore its items. See [recovery and permissions](docs/pilot-install.md#recovery).
 
 ## Compatibility and prerequisites
@@ -108,6 +131,11 @@ At 680 px of available app width or less the Board starts compact. Use the stage
 | Directory | Delegated Graph `User.ReadBasic.All` for directory search and photos. If unavailable, use permitted site-user search and initials. Selecting someone never grants site access. |
 
 **Live pilot:** follow the [installation and verification guide](docs/pilot-install.md) before deploying. The SPA uses `PortableComponent.aspx` in the destination web. The package is not an installed-release claim. Confirm beta availability and current dependency advisories before sharing with a tenant.
+
+**Dependency status:** the pinned preview dependency tree has unresolved npm advisories.
+The runtime-only audit could not complete because of registry errors. This patch keeps the
+framework baseline unchanged and does not claim a clean security audit. See the
+[release evidence](assets/release-evidence.json) for the recorded results and limits.
 
 ## Demo scripts
 
@@ -148,6 +176,7 @@ For contributors: [gallery metadata](assets/sample.json) · [local build evidenc
 
 | Version | Date | Change |
 |---|---|---|
+| 1.0.3 | 2026-12-30 | Remembered the board layout for the browser session and added a stable status strip with loading feedback, guarded work actions, refresh recovery and desktop/mobile regression coverage. Refreshed gallery images and the production package. |
 | 1.0.2 | 2026-12-30 | Updated the solution name to `app-momentum-spa-solution` and rebuilt the production package with aligned component, solution and feature versions. |
 | 1.0.1 | 2026-12-30 | Replaced the empty progress placeholder with a plain hyphen and rebuilt the production package. Standardized package developer details to Contoso and the community home URL. |
 | 1.0.0 | 2026-12-30 | Imported as `app-momentum` with a ready-built package, public SPFx beta, gallery assets and three timed demo flows. Installed-tenant acceptance remains separate. |

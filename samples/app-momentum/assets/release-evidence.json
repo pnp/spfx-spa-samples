@@ -1,5 +1,6 @@
 {
   "sample": "app-momentum",
+  "version": "1.0.3",
   "date": "2026-12-30",
   "scope": "Verified local production build and isolated review; not a tenant deployment or installed-package certification",
   "toolchain": {
@@ -9,30 +10,67 @@
     "react": "18.3.1"
   },
   "validation": {
-    "install": "Clean npm ci --no-audit --no-fund --fetch-retries=1 --fetch-timeout=30000 using public package versions and the configured registry",
+    "install": "Reused the existing lockfile installation. This patch changes package version metadata, not dependency versions; npm ci was not rerun.",
     "build": "npm run build",
     "heftTestsPassed": 4,
-    "localBrowserAndDomainChecksPassed": 13,
+    "localBrowserAndDomainChecksPassed": 17,
+    "liveDebug": "Verified session layout restoration across navigation and reload, and a zero-pixel board shift during refresh in an authorized SharePoint debug session. The new production package was not installed in a tenant.",
     "galleryCheck": "npm run gallery:check",
     "galleryImages": 9,
     "catalogImagesMatchedByContent": 5,
-    "runtimeMediaMatchedByContent": 8
+    "runtimeMediaMatchedByContent": 8,
+    "packagedVersionsAligned": true,
+    "productionAssetHostingVerified": true,
+    "graphScopeUnchanged": "User.ReadBasic.All",
+    "website": {
+      "readmeTrackers": "npm run validate:readme-trackers passed",
+      "writing": "npm run validate:writing passed",
+      "indexes": "npm run generate:indexes and npm run validate:indexes passed; no generated README changes were needed",
+      "modelTests": "npm test passed: 28 tests",
+      "typeCheck": "npm run check passed: no errors, warnings or hints",
+      "build": "npm run build passed: 5 sample entries",
+      "browserAndAccessibility": "npm run test:e2e passed: 19 passed, 1 skipped"
+    }
   },
   "package": {
     "file": "app-momentum.sppkg",
-    "version": "1.0.0.0",
-    "bytes": 1274675,
-    "sha256": "4a8e83dfbcecf09c68fe066a891e938f4e16e814898fbb400edab98b70f1c4a4",
-    "javascriptBytes": 565143,
-    "largestJavascriptBytes": 564969,
+    "version": "1.0.3.0",
+    "componentVersion": "1.0.3",
+    "bytes": 1280812,
+    "sha256": "2d6d26ddfe54357eb669d0f465c7f698662cec5030c7dc20000e865abb930285",
+    "javascriptBytes": 568335,
+    "largestJavascriptBytes": 568161,
     "noticeFiles": 2,
     "fullDependencyNoticesIncluded": true,
     "fixtureCodeExcluded": true,
     "duplicateMedia": 0
   },
+  "dependencyChecks": {
+    "versionsChanged": false,
+    "updates": {
+      "command": "npm outdated --json",
+      "result": "Updates reported. Retained the pinned SPFx preview and React 18 baseline; no forced framework downgrade or unrelated dependency upgrade was applied."
+    },
+    "allDependencies": {
+      "command": "npm audit --json",
+      "result": "Completed with unresolved advisories (exit 1). Counts include development tooling and dependency-chain entries, not only bundled application code.",
+      "vulnerabilities": {
+        "info": 0,
+        "low": 2,
+        "moderate": 62,
+        "high": 13,
+        "critical": 1,
+        "total": 78
+      }
+    },
+    "productionDependencies": {
+      "command": "npm audit --omit=dev --json",
+      "result": "Could not complete: the configured registry returned HTTP 429 on both attempts. A public-registry retry also failed with a TLS handshake error. Runtime-only advisory counts are not verified."
+    }
+  },
   "outstanding": [
     "Confirm supplied-artwork permissions and any separate service licensing for the intended tenant.",
-    "Review current dependency advisories without forcing an unsupported SPFx release change.",
+    "Resolve the recorded dependency advisories with compatible upstream releases. This patch does not claim a clean dependency audit or security certification.",
     "Verify actual catalog publication, installed assets, consent, permissions and physical-device behavior in an authorized tenant."
   ]
 }

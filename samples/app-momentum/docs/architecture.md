@@ -27,6 +27,25 @@ Suppose **Review the mobile approval card** is in Review. A teammate opens the e
 3. [saveWork](../src/data/board.ts) compares the displayed version with a fresh item and checks permissions. [SharePoint](../src/data/sharePoint.ts) sends the update with its server ETag and verifies the saved values by stable key. A stale writer cannot silently replace a newer task.
 4. Momentum invalidates Work and rechecks the dependent list versions. [Progress](../src/data/progress.ts) counts the updated task in the last stage and removes it from the open owner and due-date totals. A saved card never updates a separate percentage or moves a milestone.
 
+## Browser session and board feedback
+
+[The shell](../src/components/Momentum.tsx) keeps the explicit Expand or Collapse choice above
+the view navigation and stores it in session storage, scoped to the current web and signed-in
+user. Returning from another view or reloading the same tab restores that choice. Without an
+explicit choice, the Board keeps its responsive compact default at 680 px or less. If storage is
+unavailable, navigation still preserves the in-memory choice and a warning explains that reload
+cannot restore it. This preference never writes to the project lists.
+
+[Workboard](../src/components/Workboard.tsx) reserves one fixed-height status strip above the
+columns. Ready, saving, saved, refreshing, failed-update and empty-filter messages share that
+space. Long messages can scroll within the strip rather than moving the columns. Status changes
+are announced to assistive technology; errors also remain visible in an open work editor.
+
+Saving and refreshing show a spinner and progress cursor and disable conflicting work actions.
+The busy state covers the follow-up board read, not only the write request. If that read fails
+after a successful save, the message distinguishes saved changes from a stale board and offers
+**Retry refresh** without repeating the write. Last successful data stays visible.
+
 ## What lives where
 
 | Site list | Why it exists |

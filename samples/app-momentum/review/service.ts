@@ -4,6 +4,7 @@ declare global {
   interface Window {
     momentumReads:string[];
     reviewLists:(action:'hide-news'|'hide-team'|'hide-work'|'restore'|'member'|'owner')=>void;
+    reviewRequests:(action:'pause'|'resume'|'fail-next')=>void;
   }
 }
 
@@ -16,6 +17,19 @@ const rows=(value:unknown[]):Response=>result({value});
 export function service(options:URLSearchParams):Host['request'] {
   const lists:List[]=[];
   window.momentumReads=[];
+  let paused:Promise<void>|undefined;
+  let release:(()=>void)|undefined;
+  let failNext=false;
+  window.reviewRequests=action=>{
+    if(action==='pause'){
+      if(release)throw new Error('Review requests are already paused.');
+      paused=new Promise<void>(resolve=>{release=resolve;});
+    }else if(action==='resume'){
+      if(!release)throw new Error('Review requests are not paused.');
+      const resume=release;
+      paused=undefined;release=undefined;resume();
+    }else failNext=true;
+  };
   let role=options.get('role');
   let hidden='';
   window.reviewLists=action=>{
@@ -30,6 +44,8 @@ export function service(options:URLSearchParams):Host['request'] {
   let pauseSamples=options.has('pauseSamples');
   let writes=0;
   return async (input,init)=>{
+    if(paused)await paused;
+    if(failNext){failNext=false;return result({error:'Injected request failure'},500);}
     const url=new URL(input);
     const path=decodeURIComponent(url.pathname.split('/_api/')[1]);
     const filter=url.searchParams.get('$filter')||'';
