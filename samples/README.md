@@ -16,7 +16,7 @@ Explore **5 sample solutions**, each with a ready-built production package.
 | [Depot Dispatch](./portal-depot) | Find the right return counter, match receipts and prepare a shift handover in a Microsoft 365 hosted depot portal. | [portal-debot.sppkg](./portal-depot/sharepoint/solution/portal-debot.sppkg) |
 | [Microsoft Employee Hub](./portal-employee-hub) | Connect news, learning and employee support across Home, HRWeb and TechWeb in one Microsoft 365 portal. | [portal-employee-hub.sppkg](./portal-employee-hub/sharepoint/solution/portal-employee-hub.sppkg) |
 | [Momentum](./app-momentum) | Capture ideas, move work through your team's stages, and review milestones and progress in a Microsoft 365 project workspace. | [app-momentum.sppkg](./app-momentum/sharepoint/solution/app-momentum.sppkg) |
-| [Simple: first SharePoint application](./tutorial-baseline) | The completed first-SPA tutorial: greet the signed-in user, show the current site, and compare local debugging with SharePoint deployment. | [tutorial-baseline.sppkg](./tutorial-baseline/sharepoint/solution/tutorial-baseline.sppkg) |
+| [Simple: first SPFx SPA Tutorial](./tutorial-baseline) | The completed first-SPA tutorial: greet the signed-in user, show the current site, and compare local debugging with SharePoint deployment. | [tutorial-baseline.sppkg](./tutorial-baseline/sharepoint/solution/tutorial-baseline.sppkg) |
 
 ## Contributing
 

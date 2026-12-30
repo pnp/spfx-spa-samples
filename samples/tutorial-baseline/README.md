@@ -1,4 +1,4 @@
-# Simple: first SharePoint application
+# Simple: first SPFx SPA Tutorial
 
 **The completed Microsoft Learn first-SPA tutorial.** Greet the signed-in person, show the current SharePoint site, and see exactly what changes between localhost debugging and a deployed application.
 
@@ -37,7 +37,7 @@ Only the **SharePoint single-page application host** is implemented here. The le
 ## Try the ready-built package
 
 1. Download [tutorial-baseline.sppkg](sharepoint/solution/tutorial-baseline.sppkg). On GitHub, select **Download raw**. No Node.js installation or local build is required to try it.
-2. Have an authorized operator upload and enable the package in the SharePoint App Catalog. The solution name is `tutorial-baseline-client-side-solution`, and its package version is **1.0.0.0**.
+2. Have an authorized operator upload and enable the package in the SharePoint App Catalog. The solution name is `tutorial-baseline-spa-solution`, and its package version is **1.0.1.0**.
 3. If deployment is site-specific, add the app from **From my organization** to the approved test site and wait for installation to finish. Tenant-wide deployment can make it available without that additional site installation.
 4. Open the following URL in a fresh browser session. Replace only `https://contoso.sharepoint.com/sites/your-site` with the destination web, including any subweb:
 
@@ -142,6 +142,7 @@ An App Catalog deployment and a clean, server-off installed-package run remain a
 
 | Version | Date | Change |
 |---|---|---|
+| 1.0.1 | 2026-12-30 | Updated the solution name to `tutorial-baseline-spa-solution`, aligned the npm/component version with the solution version, and rebuilt the production package. |
 | 1.0.0 | 2026-12-30 | Prepared the completed first-SPA tutorial source with gallery metadata, a neutral preview, timed demo guides and a ready-built production package. |
 
 ## Contributors and attribution

@@ -2,7 +2,7 @@
   {
     "name": "pnp-sp-dev-spfx-spa-tutorial-baseline",
     "source": "pnp",
-    "title": "Simple: first SharePoint application",
+    "title": "Simple: first SPFx SPA Tutorial",
     "shortDescription": "The completed first-SPA tutorial: greet the signed-in user, show the current site, and compare local debugging with SharePoint deployment.",
     "url": "https://github.com/pnp/spfx-spa-samples/tree/main/samples/tutorial-baseline",
     "downloadUrl": "https://pnp.github.io/download-partial/?url=https://github.com/pnp/spfx-spa-samples/tree/main/samples/tutorial-baseline",

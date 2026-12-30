@@ -10,7 +10,7 @@ Save an event, review a learning assignment and get help with a presentation dis
 
 | Sample | Built with | Contributor |
 | --- | --- | --- |
-| `portal-employee-hub` · 1.0.5 | Public SPFx `1.25.0-beta.0`, React 18, Fluent UI v9, TypeScript, D3 | [Vesa Juvonen](https://github.com/VesaJuvonen) |
+| `portal-employee-hub` · 1.0.7 | Public SPFx `1.25.0-beta.0`, React 18, Fluent UI v9, TypeScript, D3 | [Vesa Juvonen](https://github.com/VesaJuvonen) |
 
 ## Try the ready-built package
 
@@ -132,8 +132,8 @@ No tenant deployment or list provisioning was performed during local creation. U
 7. Verify the app loaded the new bundle, then run the installed-test checklist below as both owner and normal site member.
 
 The solution, feature and component IDs are preserved. The canonical package path is
-`sharepoint\solution\portal-employee-hub.sppkg`. npm/component version is `1.0.5`;
-solution/feature version is `1.0.5.0`.
+`sharepoint\solution\portal-employee-hub.sppkg`. npm/component version is `1.0.7`;
+solution/feature version is `1.0.7.0`.
 
 ### Test URL (copy/paste)
 
@@ -222,6 +222,8 @@ Local automated checks do not replace these gates:
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 1.0.7 | 2026-12-30 | Corrected the solution name to `portal-employee-spa-solution` and rebuilt the production package with aligned component, solution and feature versions. |
+| 1.0.6 | 2026-12-30 | Updated the solution name to `portal-employee-spa-side-solution` and rebuilt the production package with aligned component, solution and feature versions. |
 | 1.0.5 | 2026-12-30 | Replaced em dashes in sample copy and empty chart values with ordinary punctuation; rebuilt the production package. Standardized package developer details to Contoso and the community home URL. |
 | 1.0.4 | 2026-12-30 | Imported as `portal-employee-hub`, aligned to public SPFx beta and distributed with a ready-built package and three timed demos. Refreshed gallery exports omit the development-only banner without changing the imported archive; product/component IDs are preserved. Installed-tenant acceptance remains separate. |
 

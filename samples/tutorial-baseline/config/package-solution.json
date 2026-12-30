@@ -1,9 +1,9 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
   "solution": {
-    "name": "tutorial-baseline-client-side-solution",
+    "name": "tutorial-baseline-spa-solution",
     "id": "d528ae39-7f45-47a9-bb80-6b53e7450035",
-    "version": "1.0.0.0",
+    "version": "1.0.1.0",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "developer": {
@@ -29,7 +29,7 @@
         "title": "Simple",
         "description": "A tutorial SPA that introduces SharePoint user and site context.",
         "id": "046f3e31-9bce-44c9-ac01-2d6c1d49a685",
-        "version": "1.0.0.0"
+        "version": "1.0.1.0"
       }
     ]
   },

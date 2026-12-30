@@ -12,7 +12,7 @@ editable SharePoint list records, not a second set of dashboard constants.
 *Captured from the working local fixture review with illustrative Q3 2026 records. The production
 application reads the current SharePoint web; the fixture review does not contact a tenant.*
 
-> **Preview sample:** public SPFx **1.25.0-beta.0**, React **18.3.1**, package **1.0.5.0**.
+> **Preview sample:** public SPFx **1.25.0-beta.0**, React **18.3.1**, package **1.0.6.0**.
 > This standalone SPA requires a tenant that supports the preview component type. It is an
 > educational investment-review experience, not a market feed, trading system or certified
 > financial product. Gallery URLs target `pnp/spfx-spa-samples`, folder `samples/dashboard-zava-pulse`.
@@ -178,6 +178,7 @@ application source changes.
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 1.0.6.0 | 2026-12-30 | Updated the solution name to `dashboard-zava-pulse-spa-solution` and rebuilt the production package with aligned component, solution and feature versions. |
 | 1.0.5.0 | 2026-12-30 | Revalidated the existing production package, 28 application tests and 35 fixture browser cases; exposed business, technical and extended demo flows in the gallery. Standardized package developer details to Contoso and the community home URL. Installed-tenant acceptance remains separate. |
 
 ## Publish or adapt this sample

@@ -1,16 +1,16 @@
 {
-  "version": "1.0.5",
-  "solutionVersion": "1.0.5.0",
+  "version": "1.0.7",
+  "solutionVersion": "1.0.7.0",
   "solutionId": "b2959440-8678-4d59-ac6d-538e0f84dd39",
   "componentId": "f9c26fef-fe29-46c0-9f3a-6b9e2731023f",
   "package": "sharepoint\\solution\\portal-employee-hub.sppkg",
-  "bytes": 1295463,
-  "sha256": "210356d2ef256018fd3c499ae77684806ee16d4bc7549042bbea6994edee59b6",
+  "bytes": 1295455,
+  "sha256": "8d8a78bbc24bd032a85401f599cc36bdeef6b48a5a04e346e7f6a858196ed418",
   "javascript": [
     {
-      "name": "ClientSideAssets/ms-employee-hub-single-page-application_407e694cfbf076d90ff5.js",
+      "name": "ClientSideAssets/ms-employee-hub-single-page-application_ea4f8e02cb8f5293146e.js",
       "bytes": 624883,
-      "sha256": "2f110d1dfae158a33c588fb14021a3a91e432c8ff9d738cd154583e3a0043eef"
+      "sha256": "d964f6ccee268df4d1039d1e8b04131d648e93d0e5a5d02ca89e74737dd53e26"
     }
   ],
   "rawJavascriptBytes": 624883,
@@ -18,19 +18,19 @@
   "duplicateMedia": [],
   "assets": [
     "ClientSideAssets/campaign-ring_bc6ed51774acbb5e1a1f.png",
+    "ClientSideAssets/company-cover_a88adb6f159a1b386c56.jpg",
+    "ClientSideAssets/company-edition_bbf0fd623c326e8274e9.jpg",
+    "ClientSideAssets/company-inset_4f743a05b70ea8dc9718.jpg",
     "ClientSideAssets/company-perspective_4e6c12bab32016e73a52.jpg",
     "ClientSideAssets/hr-cover_0a95a3e2db2aa4af0372.jpg",
     "ClientSideAssets/hr-inset_04207a44410b7b814566.jpg",
-    "ClientSideAssets/company-cover_a88adb6f159a1b386c56.jpg",
     "ClientSideAssets/hr-learning_75ca2623d55937cdeb19.jpg",
-    "ClientSideAssets/prism_3314a4204150d3bebd4b.png",
-    "ClientSideAssets/ms-employee-hub-single-page-application_407e694cfbf076d90ff5.js.LICENSE.txt",
     "ClientSideAssets/setup_69d43f936518d1089094.gif",
+    "ClientSideAssets/prism_3314a4204150d3bebd4b.png",
     "ClientSideAssets/setup_54bcc378e5a3d2df92e2.svg",
-    "ClientSideAssets/tech-cover_1ec71cebb0b9d28eedc1.jpg",
-    "ClientSideAssets/company-inset_4f743a05b70ea8dc9718.jpg",
     "ClientSideAssets/world-land_02ccb1de900c75f51fd8.svg",
-    "ClientSideAssets/company-edition_bbf0fd623c326e8274e9.jpg",
+    "ClientSideAssets/ms-employee-hub-single-page-application_ea4f8e02cb8f5293146e.js.LICENSE.txt",
+    "ClientSideAssets/tech-cover_1ec71cebb0b9d28eedc1.jpg",
     "ClientSideAssets/tech-craft_7d351f5b9196aebfcca9.jpg"
   ],
   "largestEntryWarning": false
