@@ -9,7 +9,7 @@ export interface SeedRecord {
   readonly title: string;
   readonly values: Readonly<Record<string, FieldValue | SeedReference>>;
 }
-export const SAMPLE_DISCLOSURE = 'Fictional illustrative reference records — December 2026 edition. Not actual dispatch, HR, payroll or market-feed data.';
+export const SAMPLE_DISCLOSURE = 'Fictional illustrative reference records - December 2026 edition. Not actual dispatch, HR, payroll or market-feed data.';
 const ref = (list: ListKey, key: string): SeedReference => ({ list, key });
 
 /** Provisioning input and explicitly isolated preview input only; never a runtime read fallback. */
@@ -30,7 +30,7 @@ export function createSeeds(timeZone: string): readonly SeedRecord[] {
   });
   add('Depots', 'north', 'North Depot', { Code: 'ND', Desk: 'Parts window · ground floor', TimeZoneId: timeZone, DrawingKind: 'NorthYard', IsDefault: true });
   add('Depots', 'quay', 'Quay Depot', { Code: 'QD', Desk: 'Intake hall · first counter', TimeZoneId: timeZone, DrawingKind: 'QuayPlan', IsDefault: false });
-  add('EmployeeSamples', 'mauricio-sample', 'Mauricio — fictional sample employee', { AvailableLeaveDays: 9, IsIllustrative: true });
+  add('EmployeeSamples', 'mauricio-sample', 'Mauricio - fictional sample employee', { AvailableLeaveDays: 9, IsIllustrative: true });
   add('ServiceDesks', 'shift-time', 'Shift and time desk', { OwnerName: 'People Operations', LocationHours: 'Depot reception / weekdays 08:00–16:00', Description: 'Roster discrepancies, time corrections or a missing allowance reference.', Instructions: 'Note the depot, date and scheduled shift. Bring the roster reference to reception. Do not include bank details, medical information or actual payroll amounts.' });
   add('ServiceDesks', 'shared-station', 'Shared station support', { OwnerName: 'Field IT', LocationHours: 'Shared services counter / 07:00–17:00', Description: 'Badge-reader access to workstations, printing and desk equipment.', Instructions: 'Find the workstation inventory label and note the edition you tried to print. Do not include an access code or password.' });
 

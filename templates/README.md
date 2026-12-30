@@ -11,7 +11,7 @@ This folder contains the templates you should use when contributing a new sample
 
 Every sample submitted to this repository **must** include an `assets` folder containing, at a minimum:
 
-- `sample.json` — the sample metadata file (based on [sample-template.json](./sample-template.json)).
+- `sample.json`: the sample metadata file (based on [sample-template.json](./sample-template.json)).
 - At least one locally stored image referenced in `sample.json`. The first image by ascending `order` is used as the gallery preview; no specific filename is required.
 
 ## How to use

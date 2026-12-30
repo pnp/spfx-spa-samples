@@ -36,9 +36,9 @@ export function Help(): React.ReactElement {
       const code = character.charCodeAt(0);
       return code >= 32 || code === 9 || code === 10 || code === 13;
     }).join('');
-    download(ownerDocument, `depot-help-${current.id}.txt`, clean(`${current.title}\r\nReference #${current.id}\r\nPrepared note only — no support ticket submitted.\r\n\r\n${text(current, 'Body')}`), 'text/plain;charset=utf-8');
+    download(ownerDocument, `depot-help-${current.id}.txt`, clean(`${current.title}\r\nReference #${current.id}\r\nPrepared note only - no support ticket submitted.\r\n\r\n${text(current, 'Body')}`), 'text/plain;charset=utf-8');
   }, 'Prepared note downloaded. No support ticket submitted.', false)}>Download note</Button></details>)}{!notes.length && <Empty>No request notes saved.</Empty>}</>;
-  if (desk) return <><Head kicker="Employee services / Service desk" title={desk.title} lead={text(desk, 'Description')} /><div className={styles.reading}><article className={styles.prose}><h2>Before you contact the desk</h2><p>{text(desk, 'Instructions')}</p><TextForm fields={[{ name: 'title', label: 'Subject', max: 90 }, { name: 'body', label: 'Details — no passwords or confidential information', max: 1200, multiline: true }]} label="Save preparation note" submit={values => run(async () => {
+  if (desk) return <><Head kicker="Employee services / Service desk" title={desk.title} lead={text(desk, 'Description')} /><div className={styles.reading}><article className={styles.prose}><h2>Before you contact the desk</h2><p>{text(desk, 'Instructions')}</p><TextForm fields={[{ name: 'title', label: 'Subject', max: 90 }, { name: 'body', label: 'Details - no passwords or confidential information', max: 1200, multiline: true }]} label="Save preparation note" submit={values => run(async () => {
     const title = values.title?.trim(), body = values.body?.trim();
     if (!title || !body || title.length > 90 || body.length > 1200) throw new Error('Add a subject (1–90 characters) and details (1–1200 characters).');
     await services.repository.save('HelpNotes', newKey(ownerDocument, 'help'), title, { ServiceDesk: desk.id, Body: body });

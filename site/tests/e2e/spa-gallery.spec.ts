@@ -32,6 +32,7 @@ test('catalog searches, clears, sorts, and preserves shareable filter state', as
   await expect(page.getByRole('heading', { name: 'Agentic by design.', exact: true })).toBeVisible();
   await expect(page.locator('.benefit-grid')).toContainText('industry-standard');
   await expect(page.locator('.benefit-grid')).toContainText('natural language');
+  await expect(page.locator('body')).not.toContainText(String.fromCodePoint(0x2014));
   await page.getByRole('searchbox', { name: 'Search SPAs' }).fill('receipt');
   await expect(page.locator('[data-component-card]:visible').filter({ hasText: 'Depot Dispatch' })).toBeVisible();
   await expect(page.locator('[data-component-card]:visible').filter({ hasText: 'Closing Bell' })).toHaveCount(0);
@@ -86,6 +87,7 @@ test('every SPA exposes a verified package, launch URL, demo flows and documenta
         await expect(demoRegion.getByRole('link', { name: demo.name, exact: true })).toHaveAttribute('href', demo.url);
       }
       await expect(page.getByRole('heading', { name: 'Setup and implementation', exact: true })).toBeVisible();
+      await expect(page.locator('body')).not.toContainText(String.fromCodePoint(0x2014));
       await expect(page.locator('.media-gallery img').first()).toBeVisible();
       const screenshots = page.locator('.media-gallery img, .readme-content img');
       await screenshots.evaluateAll((images) => images.forEach((image) => {

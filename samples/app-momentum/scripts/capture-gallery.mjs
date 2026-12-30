@@ -4,7 +4,7 @@ import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
 // Local review only. Drive the actual wizard and UI, never a signed-in browser or an external web.
-const server = await createServer({server:{host:'127.0.0.1',port:0,strictPort:true}});
+const server = await createServer({server:{host:'127.0.0.1',port:0,strictPort:false}});
 let browser;
 try {
   await server.listen();

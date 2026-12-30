@@ -161,7 +161,7 @@ export function ProgressDashboard({board,sp,inspecting}:DashboardProps):React.Re
   const unassigned=stats.owners.find(g=>g.id==='unassigned')?.tasks.length || 0;
   const largest=Math.max(...stats.stages.map(g=>g.tasks.length));
   const leading=stats.stages.filter(g=>g.tasks.length===largest);
-  const percent=stats.rate===undefined?'—':`${Math.round(stats.rate*100)}%`;
+  const percent=stats.rate===undefined?'-':`${Math.round(stats.rate*100)}%`;
   const arc=scaleLinear().domain([0,1]).range([0,100])(stats.rate ?? 0);
   const subtitle=!total?'Add a task to get started.':!remaining?'All work is complete.':
     `${stats.blocked.length} blocked · ${unassigned} unassigned`;

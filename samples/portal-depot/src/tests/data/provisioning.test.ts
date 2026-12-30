@@ -24,7 +24,7 @@ function installation(options: { ready?: boolean; noCoordinator?: boolean; boots
   for (const definition of SCHEMA.filter(value => value.key !== 'Setup')) business.set(definition.key, []);
   seeds.forEach(seed => {
     if (options.missing?.indexOf(`${seed.list}:${seed.key}`) !== undefined && options.missing.indexOf(`${seed.list}:${seed.key}`) >= 0) return;
-    const raw: JsonObject = { Id: ids.get(`${seed.list}:${seed.key}`), RecordKey: seed.key, Title: seed.key === 'early-crew' ? 'Deliberately edited story — preserve me' : seed.title, AuthorId: 7, Modified: '2026-12-01T00:00:00Z', '@odata.etag': '"5"' };
+    const raw: JsonObject = { Id: ids.get(`${seed.list}:${seed.key}`), RecordKey: seed.key, Title: seed.key === 'early-crew' ? 'Deliberately edited story - preserve me' : seed.title, AuthorId: 7, Modified: '2026-12-01T00:00:00Z', '@odata.etag': '"5"' };
     for (const [name, value] of Object.entries(seed.values)) raw[value && typeof value === 'object' ? `${name}Id` : name] = value && typeof value === 'object' ? ids.get(`${value.list}:${value.key}`) : value;
     business.get(seed.list)?.push(raw);
   });

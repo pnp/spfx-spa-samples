@@ -83,6 +83,9 @@ Relative README links may point to files anywhere within this repository, includ
 
 ### Quality, preview availability, and responsible setup
 
+- Do not use em dashes in authored copy, UI strings, documentation, or comments. Use periods,
+  commas, colons, parentheses, or plain ASCII hyphens instead. Gallery generation and CI
+  enforce this rule; run `npm run validate:writing` from `site` to check it directly.
 - Read the [official SPA overview](https://learn.microsoft.com/sharepoint/dev/spfx/single-page-applications/overview).
   Server-side SPA features roll out in early 2027. Do not claim that installing the preview npm
   packages enables the feature in every tenant.
@@ -101,6 +104,7 @@ Validate the gallery before submitting:
 Set-Location site
 npm ci
 npm run validate:readme-trackers
+npm run validate:writing
 npm run generate:indexes
 npm run validate:indexes
 npm test

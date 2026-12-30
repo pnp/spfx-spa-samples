@@ -148,6 +148,7 @@ For contributors: [gallery metadata](assets/sample.json) · [local build evidenc
 
 | Version | Date | Change |
 |---|---|---|
+| 1.0.1 | 2026-12-30 | Replaced the empty progress placeholder with a plain hyphen and rebuilt the production package. |
 | 1.0.0 | 2026-12-30 | Imported as `app-momentum` with a ready-built package, public SPFx beta, gallery assets and three timed demo flows. Installed-tenant acceptance remains separate. |
 | 1.0.0 | 2026-12-29 | Initial sample candidate with project setup, five views, task tracking and FlowPilot rehearsal. |
 

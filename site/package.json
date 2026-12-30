@@ -8,6 +8,7 @@
     "generate:indexes": "node scripts/update-sample-indexes.mjs",
     "validate:indexes": "node scripts/update-sample-indexes.mjs --check",
     "validate:readme-trackers": "node scripts/validate-readme-trackers.mjs",
+    "validate:writing": "node scripts/validate-writing-style.mjs",
     "dev": "npm run generate && astro dev",
     "start": "npm run dev",
     "build": "npm run generate && astro build",
