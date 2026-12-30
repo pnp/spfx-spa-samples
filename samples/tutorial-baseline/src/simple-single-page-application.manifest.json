@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "7f6cbc6f-c060-4da1-981c-bea46548ed87",
+  "alias": "SimpleSinglePageApplication",
+  "componentType": "SinglePageApplication",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "title": {
+    "default": "Simple"
+  },
+  "description": {
+    "default": "A first SharePoint SPA with current-user and site context."
+  }
+}

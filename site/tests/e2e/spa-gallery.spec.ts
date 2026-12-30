@@ -88,8 +88,9 @@ test('every SPA exposes a verified package, launch URL, demo flows and documenta
       }
       await expect(page.getByRole('heading', { name: 'Setup and implementation', exact: true })).toBeVisible();
       await expect(page.locator('body')).not.toContainText(String.fromCodePoint(0x2014));
-      await expect(page.locator('.media-gallery img').first()).toBeVisible();
-      const screenshots = page.locator('.media-gallery img, .readme-content img');
+      await expect(page.locator('.detail-preview img')).toBeVisible();
+      await expect(page.locator('.media-gallery img')).toHaveCount(sample.gallery.length > 1 ? sample.gallery.length : 0);
+      const screenshots = page.locator('.detail-preview img, .media-gallery img, .readme-content img');
       await screenshots.evaluateAll((images) => images.forEach((image) => {
         if (image instanceof HTMLImageElement) image.loading = 'eager';
       }));

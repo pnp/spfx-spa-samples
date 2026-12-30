@@ -1,0 +1,72 @@
+[
+  {
+    "name": "pnp-sp-dev-spfx-spa-tutorial-baseline",
+    "source": "pnp",
+    "title": "Simple: first SharePoint application",
+    "shortDescription": "The completed first-SPA tutorial: greet the signed-in user, show the current site, and compare local debugging with SharePoint deployment.",
+    "url": "https://github.com/pnp/spfx-spa-samples/tree/main/samples/tutorial-baseline",
+    "downloadUrl": "https://pnp.github.io/download-partial/?url=https://github.com/pnp/spfx-spa-samples/tree/main/samples/tutorial-baseline",
+    "longDescription": [
+      "The completed Microsoft Learn first-SPA tutorial, using React 18 and SPFx 1.25.0-beta.0. A small welcome view keeps the path from SharePoint context to React easy to follow.",
+      "Show the signed-in person, current web and a localized message that distinguishes localhost scripts from a deployed package. Learn the React root lifecycle, SPA component identity, webpack debugging and App Catalog handoff without provisioning lists or requesting extra API permissions.",
+      "Requires a SharePoint Online tenant supporting this SPA preview. Includes a ready-built package and repeatable business and technical demos. This tutorial does not implement Copilot, Teams or Outlook integrations."
+    ],
+    "creationDateTime": "2026-12-30",
+    "updateDateTime": "2026-12-30",
+    "products": [
+      "SharePoint"
+    ],
+    "metadata": [
+      {
+        "key": "SAMPLE-TYPE",
+        "value": "SPFx-SinglePageApplication"
+      },
+      {
+        "key": "CLIENT-SIDE-DEV",
+        "value": "React"
+      },
+      {
+        "key": "SPFX-VERSION",
+        "value": "1.25.0-beta.0"
+      }
+    ],
+    "thumbnails": [
+      {
+        "name": "preview.png",
+        "type": "image",
+        "order": 100,
+        "url": "https://github.com/pnp/spfx-spa-samples/raw/main/samples/tutorial-baseline/assets/preview.png",
+        "alt": "Simple tutorial welcome view with an illustrative user, local development message, example site context and SharePoint Framework learning links"
+      }
+    ],
+    "authors": [
+      {
+        "gitHubAccount": "VesaJuvonen",
+        "pictureUrl": "https://github.com/VesaJuvonen.png",
+        "name": "Vesa Juvonen"
+      }
+    ],
+    "references": [
+      {
+        "name": "Build and deploy your first SharePoint SPA",
+        "description": "The official Microsoft Learn tutorial whose completed code is included in this sample.",
+        "url": "https://learn.microsoft.com/en-us/sharepoint/dev/spfx/single-page-applications/build-your-first-spa"
+      },
+      {
+        "name": "Five-minute business demo",
+        "description": "Show inherited identity, current-site context and a SharePoint-hosted app without suggesting a larger business workflow.",
+        "url": "https://github.com/pnp/spfx-spa-samples/blob/main/samples/tutorial-baseline/Tutorial-Baseline-5-Minute-Business-Demo.md"
+      },
+      {
+        "name": "Five-minute technical walkthrough",
+        "description": "Trace context through React, inspect local webpack assets and source maps, and explain production deployment.",
+        "url": "https://github.com/pnp/spfx-spa-samples/blob/main/samples/tutorial-baseline/Tutorial-Baseline-5-Minute-Tech-Demo.md"
+      },
+      {
+        "name": "SharePoint single-page applications overview",
+        "description": "Understand the SPA host, preview rollout, permissions and platform boundaries.",
+        "url": "https://learn.microsoft.com/en-us/sharepoint/dev/spfx/single-page-applications/overview"
+      }
+    ]
+  }
+]
