@@ -10,8 +10,8 @@
       { "resource": "Microsoft Graph", "scope": "User.Read" }
     ],
     "developer": {
-      "name": "",
-      "websiteUrl": "",
+      "name": "Contoso",
+      "websiteUrl": "https://aka.ms/community/home",
       "privacyUrl": "",
       "termsOfUseUrl": "",
       "mpnId": "Undefined-1.25.0-beta.0"

@@ -193,7 +193,7 @@ before sharing a build environment; do not force an unsupported SPFx downgrade o
 
 | Version | Date | Evidence |
 | --- | --- | --- |
-| 1.0.4.0 | 30 Dec 2026 | Replaced em dashes in UI copy, fixture text and prepared notes with ordinary punctuation; rebuilt the production package. |
+| 1.0.4.0 | 30 Dec 2026 | Replaced em dashes in UI copy, fixture text and prepared notes with ordinary punctuation; rebuilt the production package. Standardized package developer details to Contoso and the community home URL. |
 | 1.0.3.0 | 30 Dec 2026 | Refreshed all seven gallery pictures with reproducible, banner-free exports; production package and application behavior are unchanged. |
 | 1.0.3.0 | 29 Dec 2026 | Memory-only display cache, optional samples and restore-first recovery. 132 tests and 12 local Edge journeys passed, covering 89 preview URLs. Installed validation pending. |
 | 1.0.2.0 | 14 Dec 2026 | Faster readiness checks and inspector focus fixes. 62 installed navigation URLs verified on a test site. |

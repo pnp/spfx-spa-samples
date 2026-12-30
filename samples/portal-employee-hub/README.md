@@ -222,7 +222,7 @@ Local automated checks do not replace these gates:
 
 | Version | Date | Change |
 | --- | --- | --- |
-| 1.0.5 | 2026-12-30 | Replaced em dashes in sample copy and empty chart values with ordinary punctuation; rebuilt the production package. |
+| 1.0.5 | 2026-12-30 | Replaced em dashes in sample copy and empty chart values with ordinary punctuation; rebuilt the production package. Standardized package developer details to Contoso and the community home URL. |
 | 1.0.4 | 2026-12-30 | Imported as `portal-employee-hub`, aligned to public SPFx beta and distributed with a ready-built package and three timed demos. Refreshed gallery exports omit the development-only banner without changing the imported archive; product/component IDs are preserved. Installed-tenant acceptance remains separate. |
 
 ## Architecture and implementation notes

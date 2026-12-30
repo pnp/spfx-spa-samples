@@ -1,10 +1,10 @@
 {
-  "recordedAt": "2026-12-29",
+  "recordedAt": "2026-12-30",
   "packageVersion": "1.0.5.0",
   "spfxVersion": "1.25.0-beta.0",
   "packageFile": "sharepoint/solution/dashboard-zava-pulse.sppkg",
-  "packageBytes": 170846,
-  "packageSha256": "46974C0836033EA2DC2D69F7ADBDFE2F0FB2DB3A4F36766B48D5E56D88CC1D22",
+  "packageBytes": 170877,
+  "packageSha256": "a174766e9e367c7a90fcd40e2d0a47f6a42f159ed088393bbde78826f876fcbb",
   "javascriptFiles": 1,
   "javascriptBytes": 177847,
   "mediaFiles": 5,

@@ -178,7 +178,7 @@ application source changes.
 
 | Version | Date | Change |
 | --- | --- | --- |
-| 1.0.5.0 | 2026-12-30 | Revalidated the existing production package, 28 application tests and 35 fixture browser cases; exposed business, technical and extended demo flows in the gallery. Installed-tenant acceptance remains separate. |
+| 1.0.5.0 | 2026-12-30 | Revalidated the existing production package, 28 application tests and 35 fixture browser cases; exposed business, technical and extended demo flows in the gallery. Standardized package developer details to Contoso and the community home URL. Installed-tenant acceptance remains separate. |
 
 ## Publish or adapt this sample
 

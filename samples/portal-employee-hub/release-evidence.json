@@ -4,8 +4,8 @@
   "solutionId": "b2959440-8678-4d59-ac6d-538e0f84dd39",
   "componentId": "f9c26fef-fe29-46c0-9f3a-6b9e2731023f",
   "package": "sharepoint\\solution\\portal-employee-hub.sppkg",
-  "bytes": 1295433,
-  "sha256": "31bbb12c7f087d32abf4d39b5f9baf302ee574923cb529a6c651b70716230a26",
+  "bytes": 1295463,
+  "sha256": "210356d2ef256018fd3c499ae77684806ee16d4bc7549042bbea6994edee59b6",
   "javascript": [
     {
       "name": "ClientSideAssets/ms-employee-hub-single-page-application_407e694cfbf076d90ff5.js",
@@ -18,19 +18,19 @@
   "duplicateMedia": [],
   "assets": [
     "ClientSideAssets/campaign-ring_bc6ed51774acbb5e1a1f.png",
-    "ClientSideAssets/company-inset_4f743a05b70ea8dc9718.jpg",
-    "ClientSideAssets/company-cover_a88adb6f159a1b386c56.jpg",
     "ClientSideAssets/company-perspective_4e6c12bab32016e73a52.jpg",
-    "ClientSideAssets/company-edition_bbf0fd623c326e8274e9.jpg",
     "ClientSideAssets/hr-cover_0a95a3e2db2aa4af0372.jpg",
     "ClientSideAssets/hr-inset_04207a44410b7b814566.jpg",
-    "ClientSideAssets/setup_54bcc378e5a3d2df92e2.svg",
-    "ClientSideAssets/prism_3314a4204150d3bebd4b.png",
+    "ClientSideAssets/company-cover_a88adb6f159a1b386c56.jpg",
     "ClientSideAssets/hr-learning_75ca2623d55937cdeb19.jpg",
-    "ClientSideAssets/setup_69d43f936518d1089094.gif",
-    "ClientSideAssets/world-land_02ccb1de900c75f51fd8.svg",
+    "ClientSideAssets/prism_3314a4204150d3bebd4b.png",
     "ClientSideAssets/ms-employee-hub-single-page-application_407e694cfbf076d90ff5.js.LICENSE.txt",
+    "ClientSideAssets/setup_69d43f936518d1089094.gif",
+    "ClientSideAssets/setup_54bcc378e5a3d2df92e2.svg",
     "ClientSideAssets/tech-cover_1ec71cebb0b9d28eedc1.jpg",
+    "ClientSideAssets/company-inset_4f743a05b70ea8dc9718.jpg",
+    "ClientSideAssets/world-land_02ccb1de900c75f51fd8.svg",
+    "ClientSideAssets/company-edition_bbf0fd623c326e8274e9.jpg",
     "ClientSideAssets/tech-craft_7d351f5b9196aebfcca9.jpg"
   ],
   "largestEntryWarning": false
