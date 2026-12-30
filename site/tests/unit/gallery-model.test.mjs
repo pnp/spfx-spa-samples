@@ -11,6 +11,7 @@ import {
   selectPrimaryImage,
   validateVisitorStatsTracker,
   readApplication,
+  validateSampleContent,
 } from '../../scripts/gallery-model.mjs';
 
 describe('gallery metadata', () => {
@@ -64,6 +65,18 @@ describe('gallery metadata', () => {
     expect(html).toContain('id="test-url-copypaste-1"');
   });
 
+  it('resolves linked Markdown and raw HTML screenshots to current optimized assets', () => {
+    const optimized = '../../generated/gallery/demo-0-content-hash.webp';
+    const html = renderReadme('demo',
+      '![Desktop](assets/preview.png)\n\n[![Linked](assets/preview.png)](assets/preview.png)\n\n<img src="assets/preview.png" alt="Phone" width="390" />\n\n<img src="assets/other.png" alt="Other" />',
+      new Map([['https://raw.githubusercontent.com/pnp/spfx-spa-samples/main/samples/demo/assets/preview.png', optimized]]),
+    );
+    expect(html.split(`src="${optimized}"`)).toHaveLength(4);
+    expect(html).toContain('href="https://github.com/pnp/spfx-spa-samples/blob/main/samples/demo/assets/preview.png"');
+    expect(html).toContain('width="390"');
+    expect(html).toContain('src="https://raw.githubusercontent.com/pnp/spfx-spa-samples/main/samples/demo/assets/other.png"');
+  });
+
   it('allows README links within samples', () => {
     const html = renderReadme(
       'copilot-readiness-action-centre',
@@ -99,6 +112,45 @@ describe('gallery metadata', () => {
   }
 
   describe('ready-built SPA distribution', () => {
+    it('validates canonical metadata and real README/demo targets for submissions', async () => {
+      const { root, sample } = await applicationFixture();
+      await writeFile(path.join(sample, 'package.json'), JSON.stringify({
+        dependencies: { '@microsoft/sp-single-page-application-base': '1.25.0-beta.0' }
+      }));
+      const url = 'https://github.com/pnp/spfx-spa-samples/tree/main/samples/demo';
+      const metadata = {
+        url, downloadUrl: `https://pnp.github.io/download-partial/?url=${url}`,
+        metadata: [{ key: 'SPFX-VERSION', value: '1.25.0-beta.0' }, { key: 'CLIENT-SIDE-DEV', value: 'React' }],
+        thumbnails: [{ order: 100 }], references: []
+      };
+      await expect(validateSampleContent({
+        repositoryRoot: root, slug: 'demo', sample: metadata,
+        readmeMarkdown: '[Manifest](src/demo.manifest.json)\n\n```text\n[Example](does-not-exist.md)\n```'
+      })).resolves.toBeUndefined();
+      await expect(validateSampleContent({
+        repositoryRoot: root, slug: 'demo', sample: metadata, readmeMarkdown: '[Missing](missing-demo.md)'
+      })).rejects.toThrow('broken documentation/reference target');
+      metadata.url = 'https://github.com/other/repo/tree/main/samples/demo';
+      await expect(validateSampleContent({
+        repositoryRoot: root, slug: 'demo', sample: metadata, readmeMarkdown: ''
+      })).rejects.toThrow('canonical repository folder');
+    });
+
+    it('rejects framework version drift before producing a catalog entry', async () => {
+      const { root, sample } = await applicationFixture();
+      await writeFile(path.join(sample, 'package.json'), JSON.stringify({
+        dependencies: {
+          '@microsoft/sp-single-page-application-base': '1.25.0-beta.0',
+          '@microsoft/sp-core-library': '1.24.0'
+        }
+      }));
+      await expect(validateSampleContent({
+        repositoryRoot: root, slug: 'demo',
+        sample: { metadata: [{ key: 'SPFX-VERSION', value: '1.25.0-beta.0' }, { key: 'CLIENT-SIDE-DEV', value: 'React' }] },
+        readmeMarkdown: ''
+      })).rejects.toThrow('framework package @microsoft/sp-core-library is not aligned');
+    });
+
     it('uses the configured package and manifest identity for downloads and launch URLs', async () => {
       const { root } = await applicationFixture();
       const app = await readApplication(root, 'demo');

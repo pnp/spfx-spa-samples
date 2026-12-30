@@ -54,6 +54,10 @@ jobs:
         working-directory: site
         run: npm ci
 
+      - name: Generate and validate sample listings
+        working-directory: site
+        run: npm run generate:indexes && npm run validate:indexes
+
       - name: Validate sample README view trackers
         working-directory: site
         run: npm run validate:readme-trackers

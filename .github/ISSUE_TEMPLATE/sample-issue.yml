@@ -1,21 +1,23 @@
-name: Issue with a repository sample
-description: Report a reproducible problem with a specific sample in this repository.
+name: Sample or gallery problem
+description: Report a sample, setup, documentation, demo, accessibility, or gallery problem.
 title: "[Sample issue]: "
 body:
   - type: markdown
     attributes:
       value: |
-        Use this form only for an issue with a specific sample in this repository.
+        All sample-specific and repository/gallery problems are welcome here.
+        You do not need to establish the root cause before asking for help.
 
-        For general Microsoft 365 SPA or SharePoint Framework platform issues, use the [sp-dev-docs issue tracker](https://github.com/SharePoint/sp-dev-docs/issues).
-        SPAs are in preview; confirm that the required tenant feature has been enabled before reporting a runtime issue.
+        Generic SPFx/framework issues or SPA-model requests belong at [aka.ms/spfx/issues](https://aka.ms/spfx/issues).
+        SPAs are in preview. Include tenant-feature status if known; unclear sample prerequisites are welcome feedback too.
+        Do not include secrets or private tenant records. Report security vulnerabilities using SECURITY.md.
 
   - type: input
     id: sample
     attributes:
-      label: Sample
-      description: Which sample is affected? Provide its folder name or a link to the sample.
-      placeholder: samples/sample-folder-name
+      label: Sample or repository area
+      description: Provide the sample folder/link, or say gallery, documentation, or repository tooling.
+      placeholder: samples/app-momentum, gallery, or documentation
     validations:
       required: true
 
@@ -75,7 +77,7 @@ body:
     attributes:
       label: Submission checks
       options:
-        - label: I confirmed that this issue is specific to a sample in this repository.
+        - label: I read the routing guidance above and described the affected sample or repository area.
           required: true
         - label: I searched the existing issues for a duplicate.
           required: true

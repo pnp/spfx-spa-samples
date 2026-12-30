@@ -32,6 +32,13 @@ This project has adopted the [Microsoft Open Source Code of Conduct](https://ope
     See Momentum's [business](samples/app-momentum/Momentum-5-Minute-Business-Demo.md) and
     [technical](samples/app-momentum/Momentum-5-Minute-Tech-Demo.md) guides as examples.
 
+The root sample table and `samples/README.md` are generated automatically. Run
+`npm run generate:indexes` from `site`, or any normal gallery generation/build command, to
+refresh them locally. Do not hand-maintain listings or sample counts.
+After a merge, the trusted-main publishing job refreshes and commits the two index files,
+then builds and deploys that exact commit. Pull request validation remains read-only,
+including for forks; it generates and validates listings in the job workspace.
+
 Use this allowlist pattern in the sample's `.gitignore`, after its generated-output rules:
 
 ```gitignore
@@ -94,6 +101,8 @@ Validate the gallery before submitting:
 Set-Location site
 npm ci
 npm run validate:readme-trackers
+npm run generate:indexes
+npm run validate:indexes
 npm test
 npm run check
 npm run build
@@ -104,6 +113,9 @@ npm run test:e2e
 Install the gallery's test browser once before running the browser suite. On Linux, use
 `npx playwright install --with-deps chromium` when system dependencies are needed.
 The read-only PR workflow repeats the gallery checks and browser/accessibility tests.
+It validates canonical repository/download URLs, aligned SPFx metadata/dependencies, unique
+thumbnail ordering, local README/reference targets, mandatory production packages, and the
+generated catalog/indexes. Fork submissions never run with repository write permissions.
 The deployment workflow publishes the static site to GitHub Pages after changes reach `main`
 and verifies the live deployment's commit and catalog fingerprint.
 
@@ -130,7 +142,11 @@ If you are fixing a bug or improving an existing sample, please:
 
 ## Reporting issues and suggesting samples
 
-- Use the [issue list](https://github.com/pnp/spfx-spa-samples/issues) to report bugs in a sample or to suggest a new sample.
+- All sample issues, improvements, demo/documentation feedback and new sample ideas are welcome
+  in the [issue forms](https://github.com/pnp/spfx-spa-samples/issues/new/choose). Gallery/tooling
+  problems belong here too; you do not need to prove the root cause first.
+- Generic SPFx/framework issues and SPA-model requests belong at
+  [https://aka.ms/spfx/issues](https://aka.ms/spfx/issues), not in this sample repository.
 - Be as specific as possible, including the affected sample name, steps to reproduce, and your environment details.
 
 Thank you for helping the community! You rock ❤️

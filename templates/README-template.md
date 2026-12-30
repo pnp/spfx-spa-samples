@@ -146,11 +146,17 @@ Replace YOUR-SOLUTION-NAME with your sample folder name (e.g. react-my-cool-samp
 and @YOURGITHUBUSERNAME with your GitHub username, prefixed with "@".
 -->
 
-We do not support samples, but this community is always willing to help, and we want to improve these samples. We use GitHub to track issues, which makes it easy for community members to volunteer their time and help resolve issues.
+Samples are provided as-is with best-effort community support. All issues about this sample are
+welcome, including setup, bugs, docs, demos, accessibility, design and improvement ideas.
 
 You can try looking at [issues related to this sample](https://github.com/pnp/spfx-spa-samples/issues) to see if anybody else is having the same issues.
 
 If you encounter any issues using this sample, [create a new issue](https://github.com/pnp/spfx-spa-samples/issues/new).
+
+Generic SPFx/framework issues and SPA-model requests belong at
+[https://aka.ms/spfx/issues](https://aka.ms/spfx/issues), not in this sample repository.
+For security vulnerabilities, use the repository's private security-reporting policy rather
+than a public issue. Never include secrets or private tenant records.
 
 ## Disclaimer
 

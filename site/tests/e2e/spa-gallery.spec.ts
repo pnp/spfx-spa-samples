@@ -21,8 +21,17 @@ test('catalog searches, clears, sorts, and preserves shareable filter state', as
     await expect(platforms).toContainText(product);
   }
   await expect(page.locator('[data-component-card]')).toHaveCount(catalog.components.length);
-  await expect(page.locator('.stage-window')).toHaveAttribute('href', '/spfx-spa-samples/samples/portal-employee-hub/');
-  await expect(page.locator('.stage-peek')).toHaveAttribute('href', '/spfx-spa-samples/samples/app-momentum/');
+  const heroSamples = [...catalog.components].sort((left: {updatedAt: string; title: string}, right: {updatedAt: string; title: string}) =>
+    right.updatedAt.localeCompare(left.updatedAt) || left.title.localeCompare(right.title)).slice(0, 4);
+  await expect(page.locator('[data-hero-preview]')).toHaveCount(heroSamples.length);
+  for (const sample of heroSamples) {
+    await expect(page.locator(`[data-hero-preview="${sample.slug}"]`)).toHaveAttribute('href', `/spfx-spa-samples/samples/${sample.slug}/`);
+  }
+  await expect(page.locator('.stage-powered')).toContainText(`${catalog.components.length} ready-built ${catalog.components.length === 1 ? 'SPA' : 'SPAs'}`);
+  await expect(page.locator('.catalog-stat strong')).toHaveText(String(catalog.components.length));
+  await expect(page.getByRole('heading', { name: 'Agentic by design.', exact: true })).toBeVisible();
+  await expect(page.locator('.benefit-grid')).toContainText('industry-standard');
+  await expect(page.locator('.benefit-grid')).toContainText('natural language');
   await page.getByRole('searchbox', { name: 'Search SPAs' }).fill('receipt');
   await expect(page.locator('[data-component-card]:visible').filter({ hasText: 'Depot Dispatch' })).toBeVisible();
   await expect(page.locator('[data-component-card]:visible').filter({ hasText: 'Closing Bell' })).toHaveCount(0);
@@ -49,7 +58,7 @@ test('contributor filtering and recognition use catalog metadata', async ({ page
   await page.getByRole('combobox', { name: 'Contributor' }).selectOption(author.gitHubAccount);
   await expect(page.locator('[data-component-card]:visible')).toHaveCount(count);
   await page.goto('./contributors/');
-  await expect(page.locator('.contributor-card').filter({ hasText: author.name })).toContainText(`${count} SPA samples`);
+  await expect(page.locator('.contributor-card').filter({ hasText: author.name })).toContainText(`${count} SPA ${count === 1 ? 'sample' : 'samples'}`);
   await expect(page.getByRole('img', { name: 'Microsoft 365 and Power Platform Community contributor badge' })).toBeVisible();
 });
 
@@ -78,6 +87,13 @@ test('every SPA exposes a verified package, launch URL, demo flows and documenta
       }
       await expect(page.getByRole('heading', { name: 'Setup and implementation', exact: true })).toBeVisible();
       await expect(page.locator('.media-gallery img').first()).toBeVisible();
+      const screenshots = page.locator('.media-gallery img, .readme-content img');
+      await screenshots.evaluateAll((images) => images.forEach((image) => {
+        if (image instanceof HTMLImageElement) image.loading = 'eager';
+      }));
+      await expect.poll(() => screenshots.evaluateAll((images) => images
+        .filter((image) => image instanceof HTMLImageElement && (!image.complete || image.naturalWidth === 0))
+        .map((image) => image.getAttribute('src'))), { timeout: 15_000 }).toEqual([]);
     });
   }
 });
@@ -159,4 +175,13 @@ test('visitor statistics remain scoped to this repository and current route', as
   await expect(page.locator('[data-visitor-stats]')).toHaveAttribute('src', 'https://m365-visitor-stats.azurewebsites.net/spfx-spa-samples/');
   await page.goto('./samples/portal-depot/');
   await expect(page.locator('[data-visitor-stats]')).toHaveAttribute('src', 'https://m365-visitor-stats.azurewebsites.net/spfx-spa-samples/samples/portal-depot');
+});
+
+test('sample feedback and generic platform issues have distinct support routes', async ({ page }) => {
+  await page.goto('./');
+  const footer = page.getByRole('navigation', { name: 'Footer navigation' });
+  await expect(footer.getByRole('link', { name: 'Sample issues & feedback', exact: true }))
+    .toHaveAttribute('href', 'https://github.com/pnp/spfx-spa-samples/issues/new/choose');
+  await expect(footer.getByRole('link', { name: 'SPFx / SPA platform issues', exact: true }))
+    .toHaveAttribute('href', 'https://aka.ms/spfx/issues');
 });

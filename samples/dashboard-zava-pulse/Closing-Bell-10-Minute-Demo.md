@@ -6,7 +6,10 @@ authorized source edit. Do not turn this into an unplanned site-provisioning or 
 
 ## Before the session
 
-- Confirm an approved demo web, account and current baseline. Use a second approved empty web only
+- A tenant-free rehearsal is available with `npm run review` at `http://127.0.0.1:4317/`.
+  Use the fictional UI for the review/scenario segments. Replace the real source-edit segment
+  with the safe-edit recipe and regression-test walkthrough; do not claim a SharePoint save.
+- For a tenant-backed presentation, confirm an approved demo web, account and current baseline. Use a second approved empty web only
   if a real first-use demonstration is part of the plan.
 - Have the exact current package/build identity and [evidence boundary](todo.md#4-rehearsal-and-evidence)
   available. Identify debug, installed or fixture hosting honestly.

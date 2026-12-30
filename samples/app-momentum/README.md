@@ -154,6 +154,9 @@ For contributors: [gallery metadata](assets/sample.json) · [local build evidenc
 ## Support and attribution
 
 Contributed by [Vesa Juvonen](https://github.com/VesaJuvonen). This community sample is provided as-is for learning and evaluation. Use the hosting repository's issue tracker and contribution guidelines. Do not include private site data in reports.
+All [sample issues and feedback](https://github.com/pnp/spfx-spa-samples/issues/new/choose)
+are welcome. Generic SPFx/framework or SPA-model issues belong at
+[aka.ms/spfx/issues](https://aka.ms/spfx/issues).
 
 Zava campaign imagery and wordmarks are supplied sample assets; they do not imply endorsement. Review [media provenance and publication checks](docs/publishing.md#media-and-attribution) before redistribution. See the [SharePoint Framework overview](https://learn.microsoft.com/sharepoint/dev/spfx/sharepoint-framework-overview) for platform background.
 

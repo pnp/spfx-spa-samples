@@ -23,14 +23,53 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  indexes:
+    name: Refresh sample listings
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    outputs:
+      commit_sha: ${{ steps.refresh.outputs.commit_sha }}
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22.19.0"
+
+      - name: Refresh and commit generated indexes
+        id: refresh
+        run: |
+          node site/scripts/update-sample-indexes.mjs
+          node site/scripts/update-sample-indexes.mjs --check
+          git push --dry-run origin HEAD:main
+          git add -- README.md samples/README.md
+          if ! git diff --cached --quiet -- README.md samples/README.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update generated sample listings" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+            git push origin HEAD:main
+          fi
+          echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   build:
     name: Build and verify
+    needs: indexes
     runs-on: ubuntu-latest
     timeout-minutes: 12
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.indexes.outputs.commit_sha }}
 
       - name: Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
@@ -54,7 +93,7 @@ jobs:
       - name: Record deployment identity
         working-directory: site
         env:
-          EXPECTED_COMMIT_SHA: ${{ github.sha }}
+          EXPECTED_COMMIT_SHA: ${{ needs.indexes.outputs.commit_sha }}
         run: npm run deployment:mark
 
       - name: Install Chromium
@@ -82,7 +121,7 @@ jobs:
 
   deploy:
     name: Deploy to GitHub Pages
-    needs: build
+    needs: [indexes, build]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -100,6 +139,8 @@ jobs:
 
       - name: Checkout deployment verifier
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.indexes.outputs.commit_sha }}
 
       - name: Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
@@ -110,5 +151,5 @@ jobs:
         working-directory: site
         env:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
-          EXPECTED_COMMIT_SHA: ${{ github.sha }}
+          EXPECTED_COMMIT_SHA: ${{ needs.indexes.outputs.commit_sha }}
         run: npm run deployment:verify

@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, CalendarDays, Cloud, KeyRound, Search, ShieldCheck, X } from '@lucide/astro';
+import { ArrowRight, CalendarDays, Cloud, KeyRound, Search, ShieldCheck, Sparkles, X } from '@lucide/astro';
 import ComponentCard from '../components/ComponentCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { catalog, sitePath } from '../lib/catalog';
@@ -7,13 +7,13 @@ import { catalog, sitePath } from '../lib/catalog';
 const components = [...catalog.components].sort((left, right) =>
   right.updatedAt.localeCompare(left.updatedAt) || left.title.localeCompare(right.title),
 );
-const featured = components.find((component) => component.slug === 'portal-employee-hub');
-const second = components.find((component) => component.slug === 'app-momentum');
-if (!featured || !second) throw new Error('The featured Employee Hub and Momentum samples must have valid gallery metadata.');
+const heroSamples = components.slice(0, 4);
+const sampleNoun = components.length === 1 ? 'SPA' : 'SPAs';
 const benefits = [
   { icon: Cloud, title: 'Hosting? Handled.', copy: 'Deploy your packaged UI into the customer’s Microsoft 365 tenant. No separate frontend server, hosting plan, or infrastructure to operate.' },
   { icon: KeyRound, title: 'One identity. Right at home.', copy: 'Reuse Microsoft 365 sign-in and the user’s existing permissions. Build the experience, not another login screen.' },
   { icon: ShieldCheck, title: 'Your tenant. Your controls.', copy: 'Work with existing content, permissions, and configured governance. Administrators stay in control of deployment and access.' },
+  { icon: Sparkles, title: 'Agentic by design.', copy: 'Describe your idea in natural language. A coding agent produces editable, industry-standard HTML, CSS and JavaScript/TypeScript with familiar web tooling—not a proprietary app-definition language.' },
 ];
 ---
 
@@ -30,18 +30,21 @@ const benefits = [
       </div>
       <div class="hero-proof"><span><Cloud size={16} aria-hidden="true" /> Tenant hosted</span><span><KeyRound size={16} aria-hidden="true" /> Built-in SSO</span><span><ShieldCheck size={16} aria-hidden="true" /> Existing permissions</span></div>
     </div>
-    <div class="app-stage">
+    <div class="app-stage" role="group" aria-label="Featured SPA previews">
       <div class="app-stage__orb" aria-hidden="true"></div>
       <div class="stage-label"><img src={sitePath('/images/spa-mark.svg')} alt="" width="24" height="24" /> One platform. Endless possibilities.</div>
-      {featured && <a class="stage-window" href={sitePath(`/samples/${featured.slug}/`)} aria-label={`Explore ${featured.title}`}>
-        <div class="stage-window__bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>{featured.title}</span><span class="stage-version">Microsoft 365 SPA</span></div>
-        <img src={sitePath(featured.preview.src960)} alt={featured.preview.alt} width={featured.preview.width} height={featured.preview.height} fetchpriority="high" />
-      </a>}
-      {second && <a class="stage-peek" href={sitePath(`/samples/${second.slug}/`)} aria-label={`Explore ${second.title}`}>
-        <img src={sitePath(second.preview.src640)} alt="" width="240" height="160" />
-        <span><strong>{second.title}</strong><small>Real scenarios. Ready to explore.</small></span>
-      </a>}
-      <span class="stage-powered">{components.length} ready-built SPAs <strong>powered by SPFx</strong></span>
+      <div class="hero-preview-grid">
+        {heroSamples.map((sample, index) => (
+          <a class="hero-preview-card" data-hero-preview={sample.slug}
+            href={sitePath(`/samples/${sample.slug}/`)} aria-label={`Explore ${sample.title}`}>
+            <div class="hero-preview-card__bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>{sample.title}</span></div>
+            <div class="hero-preview-card__image"><img src={sitePath(sample.preview.src640)}
+              alt={sample.preview.alt} width={sample.preview.width} height={sample.preview.height}
+              fetchpriority={index === 0 ? 'high' : 'auto'} /></div>
+          </a>
+        ))}
+      </div>
+      <span class="stage-powered">{components.length} ready-built {sampleNoun} <strong>powered by SPFx</strong></span>
     </div>
   </section>
 
@@ -78,7 +81,7 @@ const benefits = [
           <p class="eyebrow">Sample catalog</p>
           <h2 id="catalog-heading">Find your next starting point.</h2>
         </div>
-        <div class="catalog-stat" aria-label={`${components.length} community SPAs`}><strong>{components.length}</strong><span>community SPAs<br />and counting</span></div>
+        <div class="catalog-stat" aria-label={`${components.length} community ${sampleNoun}`}><strong>{components.length}</strong><span>community {sampleNoun}<br />and counting</span></div>
       </div>
 
       <form class="catalog-toolbar" id="catalog-filters">

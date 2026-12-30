@@ -12,6 +12,7 @@
     "preview": "vite --host 127.0.0.1 --port 4322 --strictPort",
     "preview:build": "vite build",
     "inspect-package": "pwsh -NoProfile -File scripts\\inspect-package.ps1",
+    "gallery:capture": "node scripts/capture-gallery.mjs",
     "test:ux": "playwright test",
     "start": "heft start --clean",
     "clean": "heft clean"

@@ -5,7 +5,10 @@ concentrated sleeve; inspect the evidence and compare a cap before deciding what
 
 ## Presenter setup
 
-- Use an approved, already provisioned demo web. Prefer the installed package for a release demo;
+- For a tenant-free rehearsal, run `npm run review` from this sample and open
+  `http://127.0.0.1:4317/`. Follow the same UI story with fictional records; source-list links
+  and simulated requests are not real SharePoint evidence.
+- For a tenant-backed presentation, use an approved, already provisioned demo web. Prefer the installed package for a release demo;
   identify a localhost SPFx debug session if that is what is running.
 - Check the [baseline](docs/sharepoint-data.md#financial-assumptions): **$258.0m**, **+6.20%**,
   **+140 bp**, **$10.84m**. If records differ, use their actual figures or stop.

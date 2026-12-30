@@ -1,0 +1,30 @@
+name: Sample idea, improvement or feedback
+description: Suggest a sample, improve an experience, or give documentation/design/demo feedback.
+title: "[Sample feedback]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sample ideas and feedback are welcome, including docs, demo flows, accessibility and design.
+        Generic SPFx or SPA-platform feature requests belong at https://aka.ms/spfx/issues.
+        Never include credentials, private tenant data or security-vulnerability details.
+  - type: input
+    id: area
+    attributes:
+      label: Sample or area
+      description: Name an existing sample, the gallery, or a proposed new scenario.
+      placeholder: New sample idea, samples/portal-employee-hub, or gallery
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would you like to improve?
+      description: Explain the employee/developer need, proposed change and expected value.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Examples or context
+      description: Optional sanitized screenshots, scenarios or documentation references.

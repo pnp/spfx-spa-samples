@@ -40,9 +40,13 @@ The dates describe the sample, not the fictional shift.
 
 ## Refresh the gallery
 
-Use the [local preview](../README.md#review-it-locally) with fictional content and
-keep the fixture banner visible. Capture at 1440 × 960, except `phone.png` at
-390 × 844. Start with North. Capture R-412 selected **before** saving, the queue
-**after** saving, then Quay and its prepared slip in dark mode. Open a fresh
-`?setup=1` tab and select the sample checkbox without submitting. Match the PNG
-names, order and alt text in the metadata. Never include real tenant or personal data.
+Run `npm run gallery:capture` with dependencies and Microsoft Edge installed.
+The [capture script](../scripts/capture-gallery.mjs) starts its own isolated loopback preview
+and exports the application without the development-only yellow banner or fixture controls.
+The running local preview still identifies its fictional data; exported pictures do not need
+an additional marker. Keep their local-preview provenance documented in the README and metadata.
+
+Capture at 1440 × 960, except `phone.png` at 390 × 844. The script starts with North, captures
+R-412 selected **before** saving, the queue **after** saving, then Quay and its prepared slip
+in dark mode. It opens fresh setup with sample content selected without submitting.
+Names, order and alt text must match the metadata. Never include real tenant or personal data.

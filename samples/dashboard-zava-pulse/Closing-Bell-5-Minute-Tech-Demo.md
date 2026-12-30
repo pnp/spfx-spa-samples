@@ -3,6 +3,9 @@
 **Audience:** SPFx and React developers. Follow the [business story](Closing-Bell-5-Minute-Business-Demo.md)
 through the host, typed storage, calculations, D3 and data lifecycle. Use an approved Ready site;
 do not reset its lists for a code walkthrough.
+For a tenant-free version, run `npm run review`, open `http://127.0.0.1:4317/`, and use the
+same source walkthrough. Explain the local transport and request-count regressions instead
+of claiming its simulated traffic is authenticated SharePoint traffic.
 
 ## Timed walkthrough
 

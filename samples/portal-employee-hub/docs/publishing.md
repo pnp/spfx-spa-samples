@@ -23,7 +23,10 @@ npm run gallery:check
 npm run build
 ```
 
-[Capture](../scripts/capture-gallery-assets.mjs) starts a local Vite server, opens Edge with reduced motion and a fixed rehearsal clock, exercises the sample and writes nine PNGs. It closes the browser and server afterward. No tenant session is required. The fixture label is intentional. Only the screenshot clock is fixed; the deployed app uses the current date.
+[Capture](../scripts/capture-gallery-assets.mjs) starts a local Vite server, opens Edge with reduced motion and a fixed rehearsal clock, exercises the sample and writes nine PNGs. It closes the browser and server afterward. No tenant session is required.
+Published captures omit the development-only yellow label; the running preview retains it.
+Keep local-fixture provenance in the README and metadata rather than adding a marker to the pictures.
+Only the screenshot clock is fixed; the deployed app uses the current date.
 
 [Validation](../scripts/validate-gallery-assets.mjs) compares the SPFx version with the manifest dependency, checks the URL patterns and unique thumbnail orders, verifies the PNG names, headers and dimensions, and checks local document links. It does **not** verify remote availability or gallery acceptance. After the move, open the public sample link, one raw image, all three demo links and the partial download while signed out.
 

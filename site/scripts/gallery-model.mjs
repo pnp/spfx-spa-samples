@@ -24,7 +24,10 @@ function isExternalTarget(target) {
 
 function repositoryTarget(slug, target, raw) {
   if (isExternalTarget(target)) {
-    return normalizeRepositoryUrl(target);
+    const normalized = normalizeRepositoryUrl(target);
+    return raw
+      ? normalized.replace(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/(?:blob|raw)\/(?:refs\/heads\/)?/, 'https://raw.githubusercontent.com/$1/')
+      : normalized;
   }
 
   const [fileTarget, fragment = ''] = target.split('#', 2);
@@ -76,7 +79,7 @@ export function resolveThumbnailPath(repositoryRoot, slug, thumbnail) {
   return imagePath;
 }
 
-export function renderReadme(slug, markdown) {
+export function renderReadme(slug, markdown, imageUrls = new Map()) {
   const headingCounts = new Map();
   const renderer = new marked.Renderer();
   renderer.heading = function ({ depth, tokens, text }) {
@@ -91,13 +94,19 @@ export function renderReadme(slug, markdown) {
     .replace(/^# .+\r?\n/, '')
     .replace(/<img[^>]+m365-visitor-stats[^>]*\/?>(?:\s*)/gi, '')
     .replace(/^!\[[^\]]*\]\([^)]*m365-visitor-stats[^)]*\)\s*$/gim, '');
-  const linkedMarkdown = withoutDuplicateHeader.replace(
-    /(!?)\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g,
-    (_match, imageMarker, label, target) =>
-      `${imageMarker}[${label}](${repositoryTarget(slug, target, imageMarker === '!')})`,
-  );
 
-  return sanitizeHtml(marked.parse(linkedMarkdown, { gfm: true, renderer }), {
+  return sanitizeHtml(marked.parse(withoutDuplicateHeader, {
+    gfm: true,
+    renderer,
+    walkTokens(token) {
+      if (token.type === 'link' || token.type === 'image') {
+        // Marked unescapes "\." before exposing Windows-style destinations.
+        const destination = token.raw.match(/\]\(([^)\s]+)(?:\s+"[^"]*")?\)$/)?.[1];
+        const href = destination?.includes('\\') ? destination : token.href;
+        token.href = repositoryTarget(slug, href, token.type === 'image');
+      }
+    },
+  }), {
     allowedTags: [
       ...sanitizeHtml.defaults.allowedTags,
       'img',
@@ -120,12 +129,22 @@ export function renderReadme(slug, markdown) {
     },
     allowedSchemes: ['http', 'https', 'mailto'],
     transformTags: {
-      a: (_tagName, attributes) => ({
-        tagName: 'a',
-        attribs: attributes.href?.startsWith('http')
-          ? { ...attributes, target: '_blank', rel: 'noopener noreferrer' }
-          : attributes,
-      }),
+      img: (_tagName, attributes) => {
+        if (!attributes.src) return { tagName: 'img', attribs: attributes };
+        const source = repositoryTarget(slug, attributes.src, true);
+        return { tagName: 'img', attribs: { ...attributes, src: imageUrls.get(source) ?? source } };
+      },
+      a: (_tagName, attributes) => {
+        const attribs = attributes.href
+          ? { ...attributes, href: repositoryTarget(slug, attributes.href, false) }
+          : attributes;
+        return {
+          tagName: 'a',
+          attribs: attribs.href?.startsWith('http')
+            ? { ...attribs, target: '_blank', rel: 'noopener noreferrer' }
+            : attribs,
+        };
+      },
     },
   });
 }
@@ -134,7 +153,7 @@ function metadataValue(sample, key) {
   return sample.metadata.find((item) => item.key === key)?.value;
 }
 
-export function normalizeSample(slug, sample, readmeMarkdown, imageMetadata, application) {
+export function normalizeSample(slug, sample, readmeMarkdown, imageMetadata, application, previewVersion) {
   const primaryImage = selectPrimaryImage(sample.thumbnails);
   assert(primaryImage, `No image thumbnail is defined for ${slug}`);
 
@@ -159,8 +178,8 @@ export function normalizeSample(slug, sample, readmeMarkdown, imageMetadata, app
       alt: primaryImage.alt,
       width: imageMetadata.width,
       height: imageMetadata.height,
-      src640: `generated/previews/${slug}-640.webp`,
-      src960: `generated/previews/${slug}-960.webp`,
+      src640: `generated/previews/${slug}-${previewVersion}-640.webp`,
+      src960: `generated/previews/${slug}-${previewVersion}-960.webp`,
     },
     gallery: [...sample.thumbnails]
       .filter((thumbnail) => thumbnail.type === 'image')
@@ -226,6 +245,45 @@ export async function readApplication(repositoryRoot, slug) {
   };
 }
 
+export async function validateSampleContent({ repositoryRoot, slug, sample, readmeMarkdown }) {
+  const sampleRoot = path.join(repositoryRoot, 'samples', slug);
+  const pkg = JSON.parse(await readFile(path.join(sampleRoot, 'package.json'), 'utf8'));
+  const framework = metadataValue(sample, 'SPFX-VERSION');
+  assert(framework && framework === pkg.dependencies?.['@microsoft/sp-single-page-application-base'],
+    `${slug}: metadata SPFx version must match the SPA dependency`);
+  assert(metadataValue(sample, 'CLIENT-SIDE-DEV'), `${slug}: client technology metadata is missing`);
+  for (const [name, version] of Object.entries({ ...pkg.dependencies, ...pkg.devDependencies })) {
+    if (/^@microsoft\/(?:sp-|spfx-|eslint-(?:config|plugin)-spfx)/.test(name)) {
+      assert(version === framework, `${slug}: framework package ${name} is not aligned with ${framework}`);
+    }
+  }
+  const expectedSource = `${REPOSITORY_URL}/tree/main/samples/${slug}`;
+  assert(sample.url === expectedSource, `${slug}: source URL must match its canonical repository folder`);
+  assert(sample.downloadUrl === `https://pnp.github.io/download-partial/?url=${expectedSource}`,
+    `${slug}: source download URL does not match its folder`);
+  assert(new Set(sample.thumbnails.map(thumbnail => thumbnail.order)).size === sample.thumbnails.length,
+    `${slug}: thumbnail orders must be unique`);
+
+  const targets = new Map();
+  marked.walkTokens(marked.lexer(readmeMarkdown), token => {
+    if (token.type !== 'link' && token.type !== 'image') return;
+    if (/^[a-z][a-z0-9+.-]*:|^#/i.test(token.href)) return;
+    const local = decodeURIComponent(token.href.split(/[?#]/, 1)[0]).replaceAll('\\', '/');
+    targets.set(path.resolve(sampleRoot, local), token.href);
+  });
+  const repositoryPrefix = `${REPOSITORY_URL}/blob/main/`;
+  for (const reference of sample.references) {
+    if (!reference.url.startsWith(repositoryPrefix)) continue;
+    const local = decodeURIComponent(new URL(reference.url).pathname.split('/blob/main/')[1]);
+    targets.set(path.resolve(repositoryRoot, local), reference.url);
+  }
+  for (const [target, original] of targets) {
+    assert(target === repositoryRoot || target.startsWith(`${repositoryRoot}${path.sep}`),
+      `${slug}: documentation link escapes the repository: ${original}`);
+    assert(await exists(target), `${slug}: broken documentation/reference target: ${original}`);
+  }
+}
+
 export async function generateGallery({ repositoryRoot, siteRoot }) {
   const samplesRoot = path.join(repositoryRoot, 'samples');
   const schemaPath = path.join(repositoryRoot, '.github', 'schemas', 'sample.schema.json');
@@ -271,6 +329,7 @@ export async function generateGallery({ repositoryRoot, siteRoot }) {
       `${slug} sample.json failed schema validation: ${ajv.errorsText(validateSample.errors)}`,
     );
     const sample = sampleDocument[0];
+    await validateSampleContent({ repositoryRoot, slug, sample, readmeMarkdown });
     assert(sample.metadata.some((item) => item.key === 'SAMPLE-TYPE' && item.value === 'SPFx-SinglePageApplication'),
       `${slug}: metadata must describe an SPFx SinglePageApplication`);
     assert(sample.updateDateTime >= sample.creationDateTime, `${slug}: updateDateTime precedes creationDateTime`);
@@ -280,15 +339,20 @@ export async function generateGallery({ repositoryRoot, siteRoot }) {
     const imageMetadata = await sharp(sourceImage).metadata();
     assert(imageMetadata.width && imageMetadata.height, `${slug}: referenced image cannot be decoded`);
 
-    await Promise.all([
+    const [preview640, preview960] = await Promise.all([
       sharp(sourceImage)
         .resize({ width: 640, withoutEnlargement: true })
         .webp({ quality: 78 })
-        .toFile(path.join(previewRoot, `${slug}-640.webp`)),
+        .toBuffer(),
       sharp(sourceImage)
         .resize({ width: 960, withoutEnlargement: true })
         .webp({ quality: 82 })
-        .toFile(path.join(previewRoot, `${slug}-960.webp`)),
+        .toBuffer(),
+    ]);
+    const previewVersion = createHash('sha256').update(preview640).update(preview960).digest('hex').slice(0, 12);
+    await Promise.all([
+      writeFile(path.join(previewRoot, `${slug}-${previewVersion}-640.webp`), preview640),
+      writeFile(path.join(previewRoot, `${slug}-${previewVersion}-960.webp`), preview960),
     ]);
 
     const application = await readApplication(repositoryRoot, slug);
@@ -303,18 +367,31 @@ export async function generateGallery({ repositoryRoot, siteRoot }) {
       readmeMarkdown,
       imageMetadata,
       application,
+      previewVersion,
     );
-    component.gallery = await Promise.all([...sample.thumbnails]
+    const thumbnails = [...sample.thumbnails]
       .filter((thumbnail) => thumbnail.type === 'image')
-      .sort((left, right) => left.order - right.order)
-      .map(async (thumbnail, index) => {
-        const url = `generated/gallery/${slug}-${index}.webp`;
-        await sharp(resolveThumbnailPath(repositoryRoot, slug, thumbnail))
+      .sort((left, right) => left.order - right.order);
+    component.gallery = await Promise.all(thumbnails.map(async (thumbnail, index) => {
+        const image = await sharp(resolveThumbnailPath(repositoryRoot, slug, thumbnail))
           .resize({ width: 1440, withoutEnlargement: true })
           .webp({ quality: 85 })
-          .toFile(path.join(publicRoot, ...url.split('/')));
+          .toBuffer();
+        const version = createHash('sha256').update(image).digest('hex').slice(0, 12);
+        const url = `generated/gallery/${slug}-${index}-${version}.webp`;
+        await writeFile(path.join(publicRoot, ...url.split('/')), image);
         return { alt: thumbnail.alt, url };
       }));
+    const readmeImages = new Map(thumbnails.flatMap((thumbnail, index) => {
+      const source = path.relative(sampleRoot, resolveThumbnailPath(repositoryRoot, slug, thumbnail))
+        .split(path.sep).join('/');
+      const generated = `../../${component.gallery[index].url}`;
+      return [
+        [repositoryTarget(slug, source, true), generated],
+        [normalizeRepositoryUrl(thumbnail.url), generated],
+      ];
+    }));
+    component.readmeHtml = renderReadme(slug, readmeMarkdown, readmeImages);
     components.push(component);
   }
 

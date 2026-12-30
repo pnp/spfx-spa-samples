@@ -111,7 +111,11 @@ Other preview modes: [owner-access prompt](http://127.0.0.1:5198/?setup&readonly
 [independent instances](http://127.0.0.1:5198/?two).
 For gallery metadata, screenshot automation and submission checks, see [Publishing the sample](docs/publishing.md).
 
-The yellow **VISUAL FIXTURE ONLY** banner is deliberate. [review/](./review) is development tooling and is not included in the production bundle. Fixture evidence is **not authenticated SharePoint or deployment evidence**. The preview has no production backend and does not persist across reloads.
+The running local preview identifies its fictional data with a yellow **VISUAL FIXTURE ONLY**
+banner; published gallery exports omit that development-only strip. [review/](./review) is
+development tooling and is not included in the production bundle. Fixture evidence is
+**not authenticated SharePoint or deployment evidence**. The preview has no production backend
+and does not persist across reloads.
 
 ## Deploy for final testing
 
@@ -218,7 +222,7 @@ Local automated checks do not replace these gates:
 
 | Version | Date | Change |
 | --- | --- | --- |
-| 1.0.4 | 2026-12-30 | Imported as `portal-employee-hub`, aligned to public SPFx beta and distributed with a ready-built package and three timed demos. Product/component identities are preserved; installed-tenant acceptance remains separate. |
+| 1.0.4 | 2026-12-30 | Imported as `portal-employee-hub`, aligned to public SPFx beta and distributed with a ready-built package and three timed demos. Refreshed gallery exports omit the development-only banner without changing the imported archive; product/component IDs are preserved. Installed-tenant acceptance remains separate. |
 
 ## Architecture and implementation notes
 
@@ -243,5 +247,12 @@ The refreshed 14 December 2026 production-only audit reports **zero vulnerabilit
 No forced framework downgrade, unreviewed transitive major override or audit suppression was applied. Preserve the supported SPFx release line; review build-tool updates with the scaffold owner. The fixture preview binds only to loopback. Do not expose development servers to untrusted networks. Re-run audits before publishing; the documented advisory state is not an approved waiver.
 
 See the [installed-test checklist](#installed-test-and-keynote-checklist) before presenting the sample in a tenant.
+
+## Support
+
+All [sample issues and feedback](https://github.com/pnp/spfx-spa-samples/issues/new/choose)
+are welcome, including setup, docs, demos, design and accessibility. Generic SPFx/framework
+or SPA-model issues belong at [aka.ms/spfx/issues](https://aka.ms/spfx/issues).
+Never include credentials, private tenant records or confidential employee details.
 
 <img src="https://m365-visitor-stats.azurewebsites.net/spfx-spa-samples/samples/portal-employee-hub" />

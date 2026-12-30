@@ -13,6 +13,7 @@ Describe the scenario and the change.
 - [ ] At least one local image is referenced in `thumbnails`; the first image by ascending `order` is suitable for the catalog.
 - [ ] Every referenced image has meaningful alt text and contains no sensitive or personal information.
 - [ ] Dates, author attribution, source URL, and download URL are current.
+- [ ] Gallery generation includes the sample in both generated README listings; generated tables/counts were not edited by hand.
 - [ ] The tested production `.sppkg` is included under `sharepoint/solution/`; only that exact binary is allowlisted.
 - [ ] The README has a package download link and a copy/paste SPA test URL using the manifest's component ID.
 - [ ] Preview tenant availability and actual shipped host integrations are documented accurately.

@@ -56,6 +56,10 @@ contacted. Navigate within one tab to keep changes; reload to reset **only the p
 The controls below the footer can inject a failed read or change a closing price.
 Use Refresh to see the result. Stop the preview with Ctrl+C.
 
+Published gallery pictures omit the development-only yellow banner and fixture controls.
+Run `npm run gallery:capture` to reproduce them; the running preview remains clearly identified
+as isolated fictional data.
+
 ## Setup and recovery
 
 For a **new demo site**, select **Generate sample content** before **Start provisioning**.
@@ -189,6 +193,7 @@ before sharing a build environment; do not force an unsupported SPFx downgrade o
 
 | Version | Date | Evidence |
 | --- | --- | --- |
+| 1.0.3.0 | 30 Dec 2026 | Refreshed all seven gallery pictures with reproducible, banner-free exports; production package and application behavior are unchanged. |
 | 1.0.3.0 | 29 Dec 2026 | Memory-only display cache, optional samples and restore-first recovery. 132 tests and 12 local Edge journeys passed, covering 89 preview URLs. Installed validation pending. |
 | 1.0.2.0 | 14 Dec 2026 | Faster readiness checks and inspector focus fixes. 62 installed navigation URLs verified on a test site. |
 | 1.0.1.0 | 14 Dec 2026 | JSON-light writes, ETag handling and private-list coordination. |
@@ -196,5 +201,8 @@ before sharing a build environment; do not force an unsupported SPFx downgrade o
 This sample is provided as-is. Verify permissions with separate accounts before a pilot.
 For issues, include the version, route, preview or installed mode and sanitized steps.
 Never attach credentials, private list contents or unredacted tenant screenshots.
+All [sample issues and feedback](https://github.com/pnp/spfx-spa-samples/issues/new/choose)
+are welcome here. Generic SPFx/framework or SPA-model issues belong at
+[aka.ms/spfx/issues](https://aka.ms/spfx/issues).
 
 <img src="https://m365-visitor-stats.azurewebsites.net/spfx-spa-samples/samples/portal-depot" />

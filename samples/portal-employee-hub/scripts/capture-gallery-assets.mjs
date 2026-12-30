@@ -20,6 +20,7 @@ try {
   const button = name => page.getByRole('button', { name, exact: true });
   const workspace = name => page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('button', { name, exact: true }).click();
   async function capture(name) {
+    await page.addStyleTag({ content: '#review-label { display: none !important; }' });
     await page.getByText('Refreshing from SharePoint…', { exact: true }).waitFor({ state: 'hidden' });
     await page.locator('#root [aria-busy=true]').first().waitFor({ state: 'hidden' });
     await page.evaluate(async () => {
@@ -30,6 +31,7 @@ try {
       if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) throw new Error('Horizontal overflow');
     });
     if (errors.length || await page.getByRole('alert').count()) throw new Error(`Capture failed: ${name} ${errors.join('; ')}`);
+    if (await page.locator('#review-label').isVisible()) throw new Error('Preview-only banner must not appear in gallery exports.');
     const path = join('assets', `${name}.png`);
     await page.screenshot({ path, animations: 'disabled', caret: 'hide' });
     console.log(path);

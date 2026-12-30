@@ -194,4 +194,11 @@ and screenshot artwork. Space Grotesk's [OFL notice](src/assets/license-space-gr
 included in source and the production package. This publication draft does not grant rights to
 third-party branding.
 
+## Support
+
+All [sample issues and feedback](https://github.com/pnp/spfx-spa-samples/issues/new/choose)
+are welcome, including setup, docs, demos, design and accessibility.
+Generic SPFx/framework or SPA-model issues belong at [aka.ms/spfx/issues](https://aka.ms/spfx/issues).
+Use only fictional financial records and sanitized reproduction steps.
+
 <img src="https://m365-visitor-stats.azurewebsites.net/spfx-spa-samples/samples/dashboard-zava-pulse" />

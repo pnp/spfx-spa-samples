@@ -12,7 +12,7 @@
       "A site owner can provision editable SharePoint lists and opt into a fictional two-depot edition. A separate local preview lets presenters rehearse without a tenant."
     ],
     "creationDateTime": "2026-12-13",
-    "updateDateTime": "2026-12-29",
+    "updateDateTime": "2026-12-30",
     "products": ["SharePoint"],
     "metadata": [
       { "key": "SAMPLE-TYPE", "value": "SPFx-SinglePageApplication" },
