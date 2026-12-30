@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "ms-employee-hub-single-page-application": {
+      "components": [
+        {
+          "entrypoint": "./lib/MsEmployeeHubSinglePageApplication.js",
+          "manifest": "./src/ms-employee-hub-single-page-application.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "MsEmployeeHubSinglePageApplicationStrings": "lib/loc/{locale}.js"
+  }
+}

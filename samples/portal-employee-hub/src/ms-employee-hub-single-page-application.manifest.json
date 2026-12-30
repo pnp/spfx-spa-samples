@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "f9c26fef-fe29-46c0-9f3a-6b9e2731023f",
+  "alias": "MsEmployeeHubSinglePageApplication",
+  "componentType": "SinglePageApplication",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "title": {
+    "default": "MS Employee Hub"
+  },
+  "description": {
+    "default": "Home, HRWeb and TechWeb: a connected employee experience with live SharePoint data."
+  }
+}

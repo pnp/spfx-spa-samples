@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "7e7c0f93-0b9f-41d1-a827-4a526b5fa0f6",
+  "alias": "MomentumSinglePageApplication",
+  "componentType": "SinglePageApplication",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "title": {
+    "default": "Momentum"
+  },
+  "description": {
+    "default": "Track tasks, milestones and announcements in one SharePoint project workspace."
+  }
+}

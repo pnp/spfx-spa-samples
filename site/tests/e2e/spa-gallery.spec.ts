@@ -21,6 +21,8 @@ test('catalog searches, clears, sorts, and preserves shareable filter state', as
     await expect(platforms).toContainText(product);
   }
   await expect(page.locator('[data-component-card]')).toHaveCount(catalog.components.length);
+  await expect(page.locator('.stage-window')).toHaveAttribute('href', '/spfx-spa-samples/samples/portal-employee-hub/');
+  await expect(page.locator('.stage-peek')).toHaveAttribute('href', '/spfx-spa-samples/samples/app-momentum/');
   await page.getByRole('searchbox', { name: 'Search SPAs' }).fill('receipt');
   await expect(page.locator('[data-component-card]:visible').filter({ hasText: 'Depot Dispatch' })).toBeVisible();
   await expect(page.locator('[data-component-card]:visible').filter({ hasText: 'Closing Bell' })).toHaveCount(0);
@@ -51,27 +53,34 @@ test('contributor filtering and recognition use catalog metadata', async ({ page
   await expect(page.getByRole('img', { name: 'Microsoft 365 and Power Platform Community contributor badge' })).toBeVisible();
 });
 
-for (const slug of ['dashboard-zava-pulse', 'portal-depot']) {
-  test(`${slug} exposes a verified ready-built package, launch URL and documentation`, async ({ page, request }) => {
-    const catalog = await fetchCatalog(request);
-    const sample = catalog.components.find((component: { slug: string }) => component.slug === slug);
-    expect(sample).toBeDefined();
-    await page.goto(`./samples/${slug}/`);
-    await expect(page.getByRole('heading', { level: 1, name: sample.title })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Download package', exact: true })).toHaveAttribute('href', `/spfx-spa-samples/${sample.package.url}`);
-    const response = await request.get(`./${sample.package.url}`);
-    expect(response.ok()).toBeTruthy();
-    const binary = await response.body();
-    expect(binary.subarray(0, 2).toString()).toBe('PK');
-    expect(binary.length).toBe(sample.package.bytes);
-    expect(createHash('sha256').update(binary).digest('hex')).toBe(sample.package.sha256);
-    await expect(page.locator('.launch-url')).toContainText(`componentId=${sample.componentId}`);
-    await expect(page.locator('.launch-url')).toContainText('enableFeatures=SPFxStandaloneSinglePageApplications');
-    await expect(page.getByRole('link', { name: /View source/ })).toHaveAttribute('href', new RegExp(`spfx-spa-samples/tree/main/samples/${slug}`));
-    await expect(page.getByRole('heading', { name: 'Setup and implementation', exact: true })).toBeVisible();
-    await expect(page.locator('.media-gallery img').first()).toBeVisible();
-  });
-}
+test('every SPA exposes a verified package, launch URL, demo flows and documentation', async ({ page, request }) => {
+  test.setTimeout(90_000);
+  const catalog = await fetchCatalog(request);
+  for (const sample of catalog.components) {
+    await test.step(sample.slug, async () => {
+      await page.goto(`./samples/${sample.slug}/`);
+      await expect(page.getByRole('heading', { level: 1, name: sample.title })).toBeVisible();
+      await expect(page.getByRole('link', { name: 'Download package', exact: true })).toHaveAttribute('href', `/spfx-spa-samples/${sample.package.url}`);
+      const response = await request.get(`./${sample.package.url}`);
+      expect(response.ok()).toBeTruthy();
+      const binary = await response.body();
+      expect(binary.subarray(0, 2).toString()).toBe('PK');
+      expect(binary.length).toBe(sample.package.bytes);
+      expect(createHash('sha256').update(binary).digest('hex')).toBe(sample.package.sha256);
+      await expect(page.locator('.launch-url')).toContainText(`componentId=${sample.componentId}`);
+      await expect(page.locator('.launch-url')).toContainText('enableFeatures=SPFxStandaloneSinglePageApplications');
+      await expect(page.getByRole('link', { name: /View source/ })).toHaveAttribute('href', new RegExp(`spfx-spa-samples/tree/main/samples/${sample.slug}`));
+      const demos = sample.references.filter((reference: { name: string }) => /minute|demo|walkthrough/i.test(reference.name));
+      expect(demos.length).toBeGreaterThanOrEqual(2);
+      const demoRegion = page.getByRole('region', { name: 'Demo flows', exact: true });
+      for (const demo of demos) {
+        await expect(demoRegion.getByRole('link', { name: demo.name, exact: true })).toHaveAttribute('href', demo.url);
+      }
+      await expect(page.getByRole('heading', { name: 'Setup and implementation', exact: true })).toBeVisible();
+      await expect(page.locator('.media-gallery img').first()).toBeVisible();
+    });
+  }
+});
 
 test('navigation retains the reference community-first structure', async ({ page }, testInfo) => {
   const mobile = testInfo.project.name.startsWith('mobile');
@@ -116,11 +125,13 @@ test('defaults to light and persists an accessible dark-mode preference', async 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
-test('light and dark experiences pass automated accessibility checks', async ({ page }) => {
+test('light and dark experiences pass automated accessibility checks', async ({ page, request }) => {
   test.setTimeout(90_000);
+  const catalog = await fetchCatalog(request);
+  const routes = ['./', ...catalog.components.map((sample: { slug: string }) => `./samples/${sample.slug}/`), './getting-started/', './contributing/'];
   for (const theme of ['light', 'dark']) {
     await page.addInitScript(value => localStorage.setItem('microsoft-365-spas-theme', value), theme);
-    for (const route of ['./', './samples/portal-depot/', './getting-started/', './contributing/']) {
+    for (const route of routes) {
       await page.goto(route);
       const results = await new AxeBuilder({ page }).analyze();
       expect(results.violations, `${theme}: ${route}`).toEqual([]);

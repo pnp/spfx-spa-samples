@@ -1,0 +1,166 @@
+// The completion ring, final stage and due-date key share the project's highlight.
+:global([data-brand=Relay]) .dashboard {
+  --finish:#4d7620; --owner:#197465; --neutral:#806a56;
+  --secondary:#946014; --tertiary:#92568c;
+  --overdue:#ff9878; --later:#d1c1ab; --undated:#bfcfda;
+}
+:global([data-brand=Forge]) .dashboard {
+  --finish:#007097; --owner:#3263ac; --neutral:#546a80;
+  --secondary:#6c5096; --tertiary:#187374;
+  --overdue:#ffae82; --later:#96b9f5; --undated:#d0d9e5;
+}
+:global([data-brand=Form]) .dashboard {
+  --finish:#50751c; --owner:#13796a; --neutral:#596e60;
+  --secondary:#98601e; --tertiary:#396c8a;
+  --overdue:#f5a768; --later:#85d6bc; --undated:#ccdaca;
+}
+:global([data-brand=Pulse]) .dashboard {
+  --finish:#ae287c; --owner:#7546ad; --neutral:#795d7d;
+  --secondary:#385cad; --tertiary:#a84659;
+  --overdue:#ff9297; --later:#c0a5f5; --undated:#dfd4e7;
+}
+:global([data-brand=Relay][data-dark=true]) .dashboard {
+  --owner:#9addbf; --neutral:#c7b5a0; --secondary:#efba6e; --tertiary:#c8b9fc;
+  --overdue:#ff9878; --later:#c7b5a0; --undated:#bfcfda;
+}
+:global([data-brand=Forge][data-dark=true]) .dashboard {
+  --owner:#a7b9ff; --neutral:#8da8c3; --secondary:#c8abff; --tertiary:#79c9cf;
+  --overdue:#ffa778; --later:#93aaf7; --undated:#c1cfe2;
+}
+:global([data-brand=Form][data-dark=true]) .dashboard {
+  --owner:#71caba; --neutral:#99b7a5; --secondary:#edb867; --tertiary:#99c6df;
+  --overdue:#ffab73; --later:#71caba; --undated:#c3d9c9;
+}
+:global([data-brand=Pulse][data-dark=true]) .dashboard {
+  --owner:#c6a1ff; --neutral:#bca0c5; --secondary:#99baff; --tertiary:#ffa69b;
+  --overdue:#ff9789; --later:#be9aef; --undated:#d8cce0;
+}
+:global([data-brand][data-dark=true]) .dashboard { --finish:var(--glow); }
+.dashboard {
+  container-type:inline-size;
+  font-variant-numeric:tabular-nums;
+  [data-tone=neutral] { --bar:var(--neutral); }
+  [data-tone=action] { --bar:var(--action); }
+  [data-tone=owner] { --bar:var(--owner); }
+  [data-tone=secondary] { --bar:var(--secondary); }
+  [data-tone=tertiary] { --bar:var(--tertiary); }
+  [data-tone=complete] { --bar:var(--finish); }
+  [data-tone=late] { --bar:var(--overdue); }
+  [data-tone=soon] { --bar:var(--glow); }
+  [data-tone=later] { --bar:var(--later); }
+  [data-tone=undated] { --bar:var(--undated); }
+  button:not(:global(.fui-Button)) {
+    border:0; padding:0; font:inherit; background:none; color:inherit;
+    &:hover { color:var(--action); }
+  }
+  h1 { margin:9px 0 0; }
+}
+.intro,.heading,.foot {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.intro { margin:12px 0 28px; }
+.grid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  gap:18px;
+}
+.panel {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  background:var(--panel);
+  padding:clamp(20px,2.6cqw,32px);
+  gap:18px;
+  container-type:inline-size;
+  h2 { font:600 21px/1.25 "Segoe UI",sans-serif; letter-spacing:-.7px; }
+  > p { margin-top:auto; font-size:15px; }
+}
+.heading button,.foot button,.completion .link {
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:32px;
+  svg { transition:transform .18s ease; }
+  &:hover svg { transform:translateX(3px); }
+}
+.dashboard .heading button { font-size:14px; color:var(--muted); }
+.dashboard .completion {
+  flex:1;
+  display:grid;
+  align-items:center;
+  grid-template-columns:minmax(0,44%) 1fr;
+  gap:clamp(16px,6cqw,35px);
+  > button {
+    position:relative;display:grid;place-items:center;max-width:236px;
+    svg { display:block;width:100%;height:auto; }
+    strong { position:absolute;font:600 clamp(26px,10.5cqw,54px)/1 "Segoe UI",sans-serif;letter-spacing:-.055em; }
+    circle:last-child { transition:stroke-dasharray .45s ease; }
+  }
+  h3 { font-size:clamp(24px,6.5cqw,32px);line-height:1.12;letter-spacing:-1.4px; }
+  p { margin:14px 0; }
+  button.link { font-weight:600;color:var(--action); }
+}
+.bars {
+  display:grid;align-content:center;gap:5px;max-height:330px;overflow:auto;
+  padding:6px;margin:-6px;
+  button {
+    display:grid;grid-template-columns:minmax(90px,25%) minmax(40px,1fr) minmax(20px,auto);
+    align-items:center;gap:14px;min-height:36px;text-align:left;
+    > span { display:flex;gap:9px;align-items:center;overflow-wrap:anywhere; }
+    > svg { display:block;height:18px;width:100%;border-radius:4px;background:var(--tray); }
+    b { text-align:end;font-weight:600; }
+    &:hover rect { opacity:.8; }
+    rect { transition:width .32s ease; }
+  }
+}
+.stack {
+  display:flex;align-items:stretch;height:72px;margin:12px 0 0;
+  > span {display:grid;place-items:center;width:100%;background:var(--tray);color:var(--muted);}
+  button[data-tone] {
+    display:block;min-width:0;overflow:hidden;
+    border-radius:5px;background:var(--bar);color:#231e18;
+    font-weight:700;font-size:26px;
+    transition:width .32s ease;
+    &:hover { color:#231e18;filter:saturate(1.35); }
+    &:not(:last-child) { box-shadow:inset -3px 0 var(--panel); }
+  }
+}
+.legend {
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;
+  button[data-tone] {
+    font-size:14px;min-height:36px;display:flex;align-items:center;gap:7px;
+    i { width:11px;height:11px;background:var(--bar);border-radius:3px;box-shadow:inset 0 0 0 1px #322a2620; }
+  }
+}
+.foot {
+  margin:20px 0;
+  button:not(:global(.fui-Button)) { font-weight:600; }
+}
+.inspector.inspector {
+  font:16px/1.45 "Segoe UI",sans-serif;
+  width:min(760px,94vw);max-width:94vw;
+  table { width:100%;border-collapse:collapse;text-align:left;font-size:15px; }
+  caption,dt { text-align:left;font-weight:600; }
+  th,td { padding:10px 12px 10px 0;overflow-wrap:anywhere;border-bottom:1px solid var(--colorNeutralStroke2); }
+  td { vertical-align:top; }
+  th { font-weight:600; }
+  dd { margin:4px 0 18px; }
+  small { display:block;font-weight:400; }
+  a { color:var(--colorBrandForegroundLink);margin-inline-end:14px; }
+}
+.tableWrap { overflow:auto; table { min-width:480px; } }
+@container(max-width: 910px) {
+  .grid { grid-template-columns:minmax(0,1fr); }
+}
+@container(max-width: 370px) {
+  .dashboard .completion { grid-template-columns:1fr;text-align:center; > button { width:158px;margin:auto; } }
+  .bars button { gap:8px;font-size:14px;min-height:44px; }
+  .stack button[data-tone] { font-size:18px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .dashboard * { transition:none !important; }
+}
+@media(pointer:coarse), (max-width:680px) {
+  .dashboard button, .inspector button {min-height:44px;}
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "ms-employee-hub-client-side-solution",
+    "id": "b2959440-8678-4d59-ac6d-538e0f84dd39",
+    "version": "1.0.4.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "webApiPermissionRequests": [
+      { "resource": "Microsoft Graph", "scope": "User.Read" }
+    ],
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.25.0-beta.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "A connected employee experience for Home, HRWeb and TechWeb."
+      },
+      "longDescription": {
+        "default": "An editorial employee portal with consent-based SharePoint list provisioning, live content, events, learning and support workflows."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "MS Employee Hub",
+        "description": "Home, HRWeb and TechWeb in one Microsoft 365 employee portal.",
+        "id": "a23f9bd8-a8a1-460f-8d71-82211fdf08f9",
+        "version": "1.0.4.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/portal-employee-hub.sppkg"
+  }
+}

@@ -38,6 +38,8 @@ Tenant support for SPFx `1.25.0-beta.0` SPAs, site permissions and first-use con
 
 | Sample | Description | Ready-built package |
 | --- | --- | --- |
+| [Microsoft Employee Hub](samples/portal-employee-hub) | An editorial employee portal connecting Home, HRWeb and TechWeb with news, learning and support journeys. | [portal-employee-hub.sppkg](samples/portal-employee-hub/sharepoint/solution/portal-employee-hub.sppkg) |
+| [Momentum](samples/app-momentum) | A project workspace with a shared board, milestones, progress charts and team announcements. | [app-momentum.sppkg](samples/app-momentum/sharepoint/solution/app-momentum.sppkg) |
 | [Depot Dispatch](samples/portal-depot) | A Microsoft 365 depot portal with shift handovers, receipt matching and employee services. | [portal-debot.sppkg](samples/portal-depot/sharepoint/solution/portal-debot.sppkg) |
 | [Closing Bell](samples/dashboard-zava-pulse) | A Microsoft 365 investment committee dashboard with portfolio performance, capital flows and risk. | [dashboard-zava-pulse.sppkg](samples/dashboard-zava-pulse/sharepoint/solution/dashboard-zava-pulse.sppkg) |
 
@@ -46,7 +48,8 @@ Tenant support for SPFx `1.25.0-beta.0` SPAs, site permissions and first-use con
 Use the [contribution guide](CONTRIBUTING.md), [README and metadata templates](templates/README.md),
 and [agentic SPA creation guidance](assets/agentic-creation-rules-spa-golden.md).
 Include a documented, tested source project, ready-built production package, copy/paste launch URL,
-and meaningful screenshots. Pull requests validate metadata, README trackers, the gallery build,
+meaningful screenshots, and business/technical demo flows. Every sample detail page links its
+timed walkthroughs for presenters and developers. Pull requests validate metadata, README trackers, the gallery build,
 and desktop/mobile accessibility.
 
 [![Microsoft 365 and Power Platform Community contributor badge](assets/badge-contributor.png)](https://aka.ms/community/recognition)

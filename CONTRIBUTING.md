@@ -26,6 +26,11 @@ This project has adopted the [Microsoft Open Source Code of Conduct](https://ope
 8. **Test thoroughly** to confirm the sample builds and runs from a clean clone using only the steps documented in your `README.md`.
 9. **Include the tested production `.sppkg`** under `sharepoint/solution/`, with an exact per-file ignore-rule exception. Keep `debug`, intermediate output, dependencies, and secrets ignored. Explain how to download, deploy, and open the sample without building locally.
 10. **Document the real host scope.** Declare `SPFx-SinglePageApplication` in metadata. An SPA URL does not itself ship Copilot, Teams, or Outlook integrations; document and test any additional host implementations separately.
+11. **Provide business and technical demo flows.** Include short, repeatable Markdown walkthroughs
+    with a starting state, exact actions, expected results, reset guidance and validation boundaries.
+    Link them in `sample.json`'s `references` using demo/walkthrough names so the gallery can expose them.
+    See Momentum's [business](samples/app-momentum/Momentum-5-Minute-Business-Demo.md) and
+    [technical](samples/app-momentum/Momentum-5-Minute-Tech-Demo.md) guides as examples.
 
 Use this allowlist pattern in the sample's `.gitignore`, after its generated-output rules:
 

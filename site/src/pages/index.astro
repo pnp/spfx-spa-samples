@@ -7,8 +7,9 @@ import { catalog, sitePath } from '../lib/catalog';
 const components = [...catalog.components].sort((left, right) =>
   right.updatedAt.localeCompare(left.updatedAt) || left.title.localeCompare(right.title),
 );
-const featured = components[0];
-const second = components[1];
+const featured = components.find((component) => component.slug === 'portal-employee-hub');
+const second = components.find((component) => component.slug === 'app-momentum');
+if (!featured || !second) throw new Error('The featured Employee Hub and Momentum samples must have valid gallery metadata.');
 const benefits = [
   { icon: Cloud, title: 'Hosting? Handled.', copy: 'Deploy your packaged UI into the customer’s Microsoft 365 tenant. No separate frontend server, hosting plan, or infrastructure to operate.' },
   { icon: KeyRound, title: 'One identity. Right at home.', copy: 'Reuse Microsoft 365 sign-in and the user’s existing permissions. Build the experience, not another login screen.' },
@@ -40,7 +41,7 @@ const benefits = [
         <img src={sitePath(second.preview.src640)} alt="" width="240" height="160" />
         <span><strong>{second.title}</strong><small>Real scenarios. Ready to explore.</small></span>
       </a>}
-      <span class="stage-powered">Microsoft 365 SPAs <strong>powered by SPFx</strong></span>
+      <span class="stage-powered">{components.length} ready-built SPAs <strong>powered by SPFx</strong></span>
     </div>
   </section>
 

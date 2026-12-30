@@ -15,6 +15,7 @@ interface Props {
 }
 
 const { component } = Astro.props;
+const demoFlows = component.references.filter((reference) => /minute|demo|walkthrough/i.test(reference.name));
 const formattedDate = new Intl.DateTimeFormat('en', {
   year: 'numeric',
   month: 'long',
@@ -74,6 +75,22 @@ const formattedDate = new Intl.DateTimeFormat('en', {
       <a class="text-link" href={sitePath('/getting-started/')}>Deployment and prerequisites <ArrowRight size={17} aria-hidden="true" /></a>
     </div>
   </section>
+
+  {demoFlows.length > 0 && (
+    <section class="content-section container" aria-label="Demo flows">
+      <div class="section-heading"><div><p class="eyebrow">Present and explore</p><h2>Pick a demo flow.</h2></div></div>
+      <div class="demo-flow-grid">
+        {demoFlows.map((reference) => (
+          <a class="demo-flow" href={reference.url} aria-label={reference.name}>
+            <p class="eyebrow">Guided walkthrough</p>
+            <h3>{reference.name}</h3>
+            <p>{reference.description}</p>
+            <span>Open guide <ArrowRight size={16} aria-hidden="true" /></span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section class="content-section container detail-overview">
     <div class="section-heading"><div><p class="eyebrow">Overview</p><h2>What this sample demonstrates</h2></div></div>

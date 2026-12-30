@@ -1,0 +1,57 @@
+{
+  "name": "momentum",
+  "description": "A SharePoint Framework single-page application for tracking project work, milestones and team announcements.",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.14.0 <23.0.0 || >=24.12.0 <25.0.0 || >=26.0.0 <27.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/create-notices.cjs && heft test --clean --production && heft package-solution --production",
+    "test": "node scripts/create-notices.cjs && heft test --production",
+    "package-solution": "heft package-solution --production",
+    "start": "heft start --clean",
+    "clean": "heft clean",
+    "preview": "vite --host 127.0.0.1",
+    "test:visual": "tsc -p tsconfig.review.json && playwright test",
+    "gallery:capture": "node scripts/capture-gallery.mjs",
+    "gallery:check": "node scripts/gallery.mjs",
+    "gallery:target": "node scripts/gallery.mjs --target"
+  },
+  "dependencies": {
+    "@fluentui/react-components": "9.74.9",
+    "@fluentui/react-icons": "2.0.314",
+    "@griffel/react": "1.7.8",
+    "@microsoft/sp-component-base": "1.25.0-beta.0",
+    "@microsoft/sp-core-library": "1.25.0-beta.0",
+    "@microsoft/sp-http": "1.25.0-beta.0",
+    "@microsoft/sp-page-context": "1.25.0-beta.0",
+    "@microsoft/sp-single-page-application-base": "1.25.0-beta.0",
+    "d3-scale": "4.0.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tslib": "2.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/d3-scale": "^4.0.9",
+    "vite": "^7.1.3",
+    "sass": "^1.89.0",
+    "@microsoft/eslint-config-spfx": "1.25.0-beta.0",
+    "@microsoft/eslint-plugin-spfx": "1.25.0-beta.0",
+    "@microsoft/sp-module-interfaces": "1.25.0-beta.0",
+    "@microsoft/spfx-web-build-rig": "1.25.0-beta.0",
+    "@rushstack/eslint-config": "4.8.0",
+    "@rushstack/heft": "^1.3.2",
+    "@types/jest": "~30.0.0",
+    "@types/react": "18.3.32",
+    "@types/react-dom": "18.3.7",
+    "@types/webpack-env": "~1.15.2",
+    "eslint": "9.37.0",
+    "eslint-plugin-react": "^7.35.0",
+    "typescript": "~5.8.3"
+  },
+  "resolutions": {
+    "@types/react": "18.3.32"
+  }
+}

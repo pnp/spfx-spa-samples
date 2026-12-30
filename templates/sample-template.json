@@ -45,6 +45,16 @@
     ],
     "references": [
       {
+        "name": "Five-minute business demo",
+        "description": "A repeatable business story with a starting state, exact steps and expected outcomes.",
+        "url": "https://github.com/pnp/spfx-spa-samples/blob/main/samples/YOUR-SAMPLE-NAME/YOUR-SAMPLE-5-Minute-Business-Demo.md"
+      },
+      {
+        "name": "Five-minute technical walkthrough",
+        "description": "Trace the implementation, permissions, data flow and validation without implying untested tenant behavior.",
+        "url": "https://github.com/pnp/spfx-spa-samples/blob/main/samples/YOUR-SAMPLE-NAME/YOUR-SAMPLE-5-Minute-Tech-Demo.md"
+      },
+      {
         "name": "SPFx single-page applications",
         "description": "Microsoft 365 hosted SPAs, identity, permissions, preview availability, costs and host-specific integrations.",
         "url": "https://learn.microsoft.com/sharepoint/dev/spfx/single-page-applications/overview"

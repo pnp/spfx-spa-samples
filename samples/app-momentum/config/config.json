@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "momentum-single-page-application": {
+      "components": [
+        {
+          "entrypoint": "./lib/MomentumSinglePageApplication.js",
+          "manifest": "./src/momentum-single-page-application.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "MomentumSinglePageApplicationStrings": "lib/loc/Momentum/{locale}.js"
+  }
+}

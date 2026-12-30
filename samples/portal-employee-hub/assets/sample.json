@@ -1,0 +1,128 @@
+[
+  {
+    "name": "pnp-sp-dev-spfx-spa-portal-employee-hub",
+    "source": "pnp",
+    "title": "Microsoft Employee Hub",
+    "shortDescription": "Connect news, learning and employee support across Home, HRWeb and TechWeb in one Microsoft 365 portal.",
+    "url": "https://github.com/pnp/spfx-spa-samples/tree/main/samples/portal-employee-hub",
+    "downloadUrl": "https://pnp.github.io/download-partial/?url=https://github.com/pnp/spfx-spa-samples/tree/main/samples/portal-employee-hub",
+    "longDescription": [
+      "Follow an employee from an upcoming event to a learning guide and a technology support conversation. Three workspaces share one responsive React application with 16 destinations, light and dark themes, and touch-friendly editors.",
+      "A verified owner can provision 13 lists in the current SharePoint web. Start empty or opt into 91 shared examples. See how the app verifies writes, reuses in-memory snapshots and checks for list changes without reloading the page.",
+      "Try the isolated local preview without tenant access. Installation requires a SharePoint Online environment supporting the beta SPFx standalone single-page application host. Use only fictional, non-confidential requests."
+    ],
+    "creationDateTime": "2026-12-14",
+    "updateDateTime": "2026-12-30",
+    "products": [
+      "SharePoint"
+    ],
+    "metadata": [
+      {
+        "key": "SAMPLE-TYPE",
+        "value": "SPFx-SinglePageApplication"
+      },
+      {
+        "key": "CLIENT-SIDE-DEV",
+        "value": "React"
+      },
+      {
+        "key": "SPFX-VERSION",
+        "value": "1.25.0-beta.0"
+      }
+    ],
+    "thumbnails": [
+      {
+        "name": "preview.png",
+        "type": "image",
+        "order": 100,
+        "url": "https://github.com/pnp/spfx-spa-samples/raw/main/samples/portal-employee-hub/assets/preview.png",
+        "alt": "Home with the featured story, search and navigation to HRWeb and TechWeb"
+      },
+      {
+        "name": "hrweb.png",
+        "type": "image",
+        "order": 101,
+        "url": "https://github.com/pnp/spfx-spa-samples/raw/main/samples/portal-employee-hub/assets/hrweb.png",
+        "alt": "HRWeb personal landing with learning, rewards guidance and time-away planning"
+      },
+      {
+        "name": "techweb.png",
+        "type": "image",
+        "order": 102,
+        "url": "https://github.com/pnp/spfx-spa-samples/raw/main/samples/portal-employee-hub/assets/techweb.png",
+        "alt": "TechWeb landing with support intake, open requests and device context"
+      },
+      {
+        "name": "request-review.png",
+        "type": "image",
+        "order": 103,
+        "url": "https://github.com/pnp/spfx-spa-samples/raw/main/samples/portal-employee-hub/assets/request-review.png",
+        "alt": "Review of a fictional display issue before the employee submits the request"
+      },
+      {
+        "name": "conversation.png",
+        "type": "image",
+        "order": 104,
+        "url": "https://github.com/pnp/spfx-spa-samples/raw/main/samples/portal-employee-hub/assets/conversation.png",
+        "alt": "Saved display request reopened with its status and follow-up controls"
+      },
+      {
+        "name": "manager-dark.png",
+        "type": "image",
+        "order": 105,
+        "url": "https://github.com/pnp/spfx-spa-samples/raw/main/samples/portal-employee-hub/assets/manager-dark.png",
+        "alt": "TechWeb manager view in dark mode with weekly support measures and a trend chart"
+      },
+      {
+        "name": "requests-phone.png",
+        "type": "image",
+        "order": 106,
+        "url": "https://github.com/pnp/spfx-spa-samples/raw/main/samples/portal-employee-hub/assets/requests-phone.png",
+        "alt": "Phone-width My requests view with a new request action and status filters"
+      },
+      {
+        "name": "setup.png",
+        "type": "image",
+        "order": 107,
+        "url": "https://github.com/pnp/spfx-spa-samples/raw/main/samples/portal-employee-hub/assets/setup.png",
+        "alt": "Owner review of the destination site and optional example content before setup"
+      },
+      {
+        "name": "empty-home.png",
+        "type": "image",
+        "order": 108,
+        "url": "https://github.com/pnp/spfx-spa-samples/raw/main/samples/portal-employee-hub/assets/empty-home.png",
+        "alt": "New Home workspace with actions to create the first story and event without sample content"
+      }
+    ],
+    "authors": [
+      {
+        "gitHubAccount": "VesaJuvonen",
+        "pictureUrl": "https://github.com/VesaJuvonen.png",
+        "name": "Vesa Juvonen"
+      }
+    ],
+    "references": [
+      {
+        "name": "Five-minute business demo",
+        "description": "Follow an employee preparing for a presentation.",
+        "url": "https://github.com/pnp/spfx-spa-samples/blob/main/samples/portal-employee-hub/Employee-Hub-5-Minute-Business-Demo.md"
+      },
+      {
+        "name": "Ten-minute employee journey",
+        "description": "Start with an empty workspace and follow a request through resolution.",
+        "url": "https://github.com/pnp/spfx-spa-samples/blob/main/samples/portal-employee-hub/Employee-Hub-10-Minute-Demo.md"
+      },
+      {
+        "name": "Five-minute technical demo",
+        "description": "Trace setup, version checks and a conditional update through the source.",
+        "url": "https://github.com/pnp/spfx-spa-samples/blob/main/samples/portal-employee-hub/Employee-Hub-5-Minute-Tech-Demo.md"
+      },
+      {
+        "name": "SharePoint Framework overview",
+        "description": "Learn about the client-side framework used by this sample.",
+        "url": "https://learn.microsoft.com/sharepoint/dev/spfx/sharepoint-framework-overview"
+      }
+    ]
+  }
+]

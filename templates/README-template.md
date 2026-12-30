@@ -115,6 +115,15 @@ Include the production build/test commands, package version, and validation boun
 Commit the exact production `.sppkg` using a per-file ignore-rule exception; keep debug,
 dependency and intermediate output ignored. Refresh the package when application source changes.
 
+## Demo flows
+
+- [Five-minute business demo](YOUR-SAMPLE-5-Minute-Business-Demo.md)
+- [Five-minute technical walkthrough](YOUR-SAMPLE-5-Minute-Tech-Demo.md)
+
+Include both guides and reference them in `assets/sample.json`. Explain how to start, what to
+select, what changes, how to reset the local rehearsal, and what the demo does not prove.
+Add a longer walkthrough when it helps the scenario.
+
 ## Features
 
 Description of the sample with possible additional details beyond the short summary.

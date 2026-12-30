@@ -174,6 +174,12 @@ Intermediate build output, logs, tenant-specific local settings and tenant-bound
 utilities are not part of the publication set. Rebuild and revalidate the package whenever
 application source changes.
 
+## Version history
+
+| Version | Date | Change |
+| --- | --- | --- |
+| 1.0.5.0 | 2026-12-30 | Revalidated the existing production package, 28 application tests and 35 fixture browser cases; exposed business, technical and extended demo flows in the gallery. Installed-tenant acceptance remains separate. |
+
 ## Publish or adapt this sample
 
 - [Publishing checklist and gallery metadata](docs/publishing.md)

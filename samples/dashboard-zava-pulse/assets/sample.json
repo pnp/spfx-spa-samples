@@ -13,7 +13,7 @@
       "This preview sample requires tenant support for the exact SPFx SinglePageApplication release line. It is not a market feed, trading system, Copilot component or financial certification."
     ],
     "creationDateTime": "2026-12-29",
-    "updateDateTime": "2026-12-29",
+    "updateDateTime": "2026-12-30",
     "products": [
       "SharePoint"
     ],
@@ -92,6 +92,16 @@
         "name": "D3 documentation",
         "description": "Focused visualization modules used to derive chart geometry from records.",
         "url": "https://d3js.org/"
+      },
+      {
+        "name": "Ten-minute investment walkthrough",
+        "description": "Follow the committee review from performance and exact evidence to a modeled sector cap.",
+        "url": "https://github.com/pnp/spfx-spa-samples/blob/main/samples/dashboard-zava-pulse/Closing-Bell-10-Minute-Demo.md"
+      },
+      {
+        "name": "Five-minute technical demo",
+        "description": "Trace typed list records through verified snapshots, financial calculations and D3 geometry.",
+        "url": "https://github.com/pnp/spfx-spa-samples/blob/main/samples/dashboard-zava-pulse/Closing-Bell-5-Minute-Tech-Demo.md"
       }
     ]
   }

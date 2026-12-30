@@ -1,7 +1,9 @@
 import path from 'node:path';
-import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { afterEach, describe, expect, it } from 'vitest';
+import Ajv2020 from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
 import {
   normalizeRepositoryUrl,
   renderReadme,
@@ -12,6 +14,19 @@ import {
 } from '../../scripts/gallery-model.mjs';
 
 describe('gallery metadata', () => {
+  it('accepts HTTPS demo references and rejects executable or insecure link schemes', async () => {
+    const schema = JSON.parse(await readFile(new URL('../../../.github/schemas/sample.schema.json', import.meta.url), 'utf8'));
+    const sample = JSON.parse(await readFile(new URL('../../../templates/sample-template.json', import.meta.url), 'utf8'));
+    const ajv = new Ajv2020();
+    addFormats(ajv);
+    const validate = ajv.compile(schema);
+    expect(validate(sample)).toBe(true);
+    sample[0].references[0].url = 'javascript:alert(1)';
+    expect(validate(sample)).toBe(false);
+    sample[0].references[0].url = 'http://example.com/demo';
+    expect(validate(sample)).toBe(false);
+  });
+
   it('selects the first ordered image without requiring preview.png', () => {
     const selected = selectPrimaryImage([
       { type: 'video', order: 1, url: 'https://example.com/demo' },

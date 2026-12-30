@@ -1,0 +1,38 @@
+{
+  "sample": "app-momentum",
+  "date": "2026-12-30",
+  "scope": "Verified local production build and isolated review; not a tenant deployment or installed-package certification",
+  "toolchain": {
+    "node": "26.13.0",
+    "npm": "11.20.0",
+    "spfx": "1.25.0-beta.0",
+    "react": "18.3.1"
+  },
+  "validation": {
+    "install": "Clean npm ci --no-audit --no-fund --fetch-retries=1 --fetch-timeout=30000 using public package versions and the configured registry",
+    "build": "npm run build",
+    "heftTestsPassed": 4,
+    "localBrowserAndDomainChecksPassed": 13,
+    "galleryCheck": "npm run gallery:check",
+    "galleryImages": 9,
+    "catalogImagesMatchedByContent": 5,
+    "runtimeMediaMatchedByContent": 8
+  },
+  "package": {
+    "file": "app-momentum.sppkg",
+    "version": "1.0.0.0",
+    "bytes": 1274675,
+    "sha256": "4a8e83dfbcecf09c68fe066a891e938f4e16e814898fbb400edab98b70f1c4a4",
+    "javascriptBytes": 565143,
+    "largestJavascriptBytes": 564969,
+    "noticeFiles": 2,
+    "fullDependencyNoticesIncluded": true,
+    "fixtureCodeExcluded": true,
+    "duplicateMedia": 0
+  },
+  "outstanding": [
+    "Confirm supplied-artwork permissions and any separate service licensing for the intended tenant.",
+    "Review current dependency advisories without forcing an unsupported SPFx release change.",
+    "Verify actual catalog publication, installed assets, consent, permissions and physical-device behavior in an authorized tenant."
+  ]
+}

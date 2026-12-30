@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "momentum-client-side-solution",
+    "id": "d902adb3-d66a-4a54-b1ac-3057fee2fb19",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "webApiPermissionRequests": [
+      { "resource": "Microsoft Graph", "scope": "User.ReadBasic.All" }
+    ],
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.25.0-beta.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Move work from idea to delivery on a shared project board."
+      },
+      "longDescription": {
+        "default": "Set up a project with your own team, stages and milestones. Track tasks in SharePoint lists, review progress with interactive charts and share optional project announcements."
+      },
+      "screenshotPaths": [
+        "../assets/preview.png",
+        "../assets/progress.png",
+        "../assets/roadmap.png",
+        "../assets/announcements.png",
+        "../assets/phone.png"
+      ],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "Momentum",
+        "description": "A project board, roadmap, brief and progress dashboard for SharePoint.",
+        "id": "9c79a2a4-46bf-4b02-b210-987bd57589c8",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/app-momentum.sppkg"
+  }
+}
