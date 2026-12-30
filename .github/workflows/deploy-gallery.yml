@@ -47,6 +47,7 @@ jobs:
       - name: Refresh and commit generated indexes
         id: refresh
         run: |
+          node site/scripts/validate-writing-style.mjs
           node site/scripts/update-sample-indexes.mjs
           node site/scripts/update-sample-indexes.mjs --check
           git push --dry-run origin HEAD:main
